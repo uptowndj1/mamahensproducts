@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mama Hen's Southern Pantry | Seasoned Pretzels & Candied Pecans</title>
+<meta name="description" content="Hand-seasoned mini twist pretzels and candied pecans, made fresh to order in Simpsonville, SC. 8oz and 24oz bags, party 6-packs, shipped nationwide. Free shipping on orders of $95 or more.">
+<meta property="og:title" content="Mama Hen's Southern Pantry">
+<meta property="og:description" content="Seasoned pretzels made fresh to order in Simpsonville, SC. Shipped nationwide.">
+<meta property="og:image" content="https://ojcttimxwjngbcbvqbfb.supabase.co/storage/v1/object/public/shop/logo.jpg">
+<link rel="icon" href="https://ojcttimxwjngbcbvqbfb.supabase.co/storage/v1/object/public/shop/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat:wght@600;700&family=Libre+Franklin:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#a12b23;--red-d:#82211b;--ink:#2a2622;--muted:#4f463d;--paper:#ffffff;--wash:#faf6f0;--line:#e7dfd4;--butter:#e9b949;--butter-2:#fdf3d8;--pickle:#4e6b33;--pickle-2:#e7eedf;--kraft:#c39a6b;--red-2:#f7e1de;
+--ging:repeating-linear-gradient(90deg,rgba(161,43,35,.55) 0 10px,transparent 10px 20px),repeating-linear-gradient(0deg,rgba(161,43,35,.55) 0 10px,transparent 10px 20px)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 "Libre Franklin",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Alfa Slab One",Rockwell,Georgia,serif;font-weight:400;margin:0;line-height:1.08;letter-spacing:.005em}
+h1{font-size:clamp(34px,5.2vw,60px)}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:21px}
+a{color:var(--red)}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
+.hand{font-family:"Caveat",cursive;font-weight:400;letter-spacing:0}
+.gingham{height:14px;background:var(--ging);background-color:#fff}
+.strip{background:var(--ink);color:#fff;text-align:center;font-weight:600;font-size:16px;padding:7px 12px}
+.strip.test{background:#2f5578}
+header{background:#fff;position:sticky;top:0;z-index:20}
+header .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px 18px}
+header::after{content:"";display:block;height:10px;background:var(--ging);background-color:#fff}
+.brand{display:flex;align-items:center;gap:12px;color:var(--red);text-decoration:none;min-width:0;overflow:hidden}
+.brand img{width:112px;height:112px;border-radius:50%;flex:0 0 112px;object-fit:cover;border:3px solid var(--red);transition:width .25s,height .25s,flex-basis .25s}
+body.tuck .brand img{width:60px;height:60px;flex-basis:60px}
+.brand b{font:400 38px/1 "Alfa Slab One",serif;display:block;white-space:nowrap;transition:font-size .25s}
+body.tuck .brand b{font-size:26px}
+.brand span{font:400 19px/1 "Alfa Slab One",serif;color:var(--red);display:block;margin-top:6px;letter-spacing:.01em}
+nav{display:flex;gap:2px;margin-left:auto;align-items:center}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;padding:8px 11px;border-bottom:3px solid transparent}
+nav a:hover{color:var(--red)}nav a.on{border-bottom-color:var(--red);color:var(--red)}
+.cartbtn{background:var(--red);color:#fff;border:0;border-radius:6px;padding:10px 16px;font-size:17px;font-weight:700;display:flex;gap:7px;align-items:center;white-space:nowrap}
+.cartbtn:hover{background:var(--red-d)}
+.cartbtn .n{background:#fff;color:var(--red);border-radius:99px;font-size:15px;padding:0 8px;font-weight:800}
+.menubtn{display:none;background:#fff;border:2px solid var(--ink);color:var(--ink);border-radius:6px;padding:4px 10px;font-size:18px}
+main{max-width:1180px;margin:0 auto;padding:26px 18px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px}
+.btn{border:2px solid var(--ink);background:#fff;border-radius:6px;padding:11px 20px;font-size:17px;font-weight:700;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{background:var(--wash)}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.pri:hover{background:var(--red-d);border-color:var(--red-d)}
+.btn.big{padding:14px 26px;font-size:19px}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--red);text-decoration:underline;padding-left:4px;padding-right:4px}
+.muted{color:var(--muted)}.small{font-size:16.5px}.tiny{font-size:15px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+.mt{margin-top:14px}.mb{margin-bottom:14px}
+.banner{border-radius:6px;padding:12px 16px;font-size:17px}
+.banner.red{background:var(--red-2);color:var(--red-d)}.banner.green{background:var(--pickle-2);color:var(--pickle)}.banner.gold{background:var(--butter-2);color:#6d5010}
+/* home */
+.hero{background:var(--red);color:#fff;margin:-26px calc(50% - 50vw) 0;padding:52px 18px 60px;position:relative}
+.hero .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center}
+.hero h1{color:#fff;font-size:clamp(38px,5.6vw,68px)}
+.hero p{font-size:21px;max-width:34em;color:#fbe9e6}
+.hero .hand{color:var(--butter);font-size:30px;font-weight:700;line-height:1.1;display:block;margin-bottom:14px}
+.hero .btn.pri{background:#fff;color:var(--red);border-color:#fff}.hero .btn.pri:hover{background:var(--butter-2)}
+.hero .btn{background:transparent;color:#fff;border-color:#fff}.hero .btn:hover{background:rgba(255,255,255,.12)}
+.snap{background:#fff;padding:12px 12px 46px;transform:rotate(2.2deg);box-shadow:0 14px 30px rgba(40,10,5,.35);position:relative;max-width:520px;justify-self:center}
+.snap::before{content:"";position:absolute;top:-14px;left:50%;width:120px;height:30px;transform:translateX(-50%) rotate(-3deg);background:rgba(233,185,73,.85)}
+.badge{position:absolute;z-index:2;left:-70px;top:-60px;width:190px;height:190px;border-radius:50%;border:6px solid #fff;box-shadow:0 10px 26px rgba(40,10,5,.4);transform:rotate(-9deg);object-fit:cover;background:#fff}
+.snap figcaption{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-family:"Caveat",cursive;font-weight:700;color:var(--ink);font-size:24px}
+.hero + .gingham{margin:0 -18px}
+.promise{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:40px 0 10px}
+.promise h3{color:var(--red);margin-bottom:6px;font-size:24px}
+.promise p{margin:0;color:var(--muted);font-size:18px}
+.sechead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:46px 0 18px}
+.sechead a{font-weight:700}
+.storyband{margin:56px calc(50% - 50vw) -60px;background:#dcc29b;padding:56px 18px 64px;background-image:radial-gradient(rgba(120,80,30,.10) 1px,transparent 1.2px);background-size:7px 7px}
+.story{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:center;max-width:1180px;margin:0 auto}
+.recipe{background:#fff;border:1px solid #c9b08a;box-shadow:0 16px 34px rgba(70,40,10,.28);padding:28px 30px 26px 64px;position:relative;transform:rotate(-.8deg)}
+@media (max-width:900px){.badge{width:120px;height:120px;left:-8px;top:-50px;border-width:4px}.snap{margin-top:40px!important}}
+.reviews{margin:46px calc(50% - 50vw) 0;background:var(--butter-2);border-top:3px solid var(--butter);border-bottom:3px solid var(--butter);padding:38px 18px}
+.reviews .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1.3fr;gap:36px;align-items:center}
+.stars{color:var(--butter);font-size:40px;letter-spacing:4px;line-height:1;-webkit-text-stroke:1px #b8892a}
+.reviews h2{margin:10px 0 8px}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.quote{background:#fff;border-radius:6px;padding:18px 20px;border-left:6px solid var(--red);margin:0}
+.quote p{font:400 22px/1.25 "Alfa Slab One",serif;margin:0 0 10px;color:var(--ink)}
+.quote cite{font-style:normal;color:var(--muted);font-size:14px}
+.revbtn{background:var(--red);color:#fff;border:0;border-radius:6px;padding:15px 24px;font-weight:800;font-size:19px;text-decoration:none;display:inline-flex;gap:10px;align-items:center;margin-top:16px}
+.revbtn:hover{background:var(--red-d)}
+.revbtn .g{background:#fff;color:#4285f4;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font:800 16px Arial,sans-serif}
+@media (max-width:900px){.reviews .in,.quotes{grid-template-columns:1fr}}
+.recipe .ruled{line-height:36px;background-image:linear-gradient(transparent 34px,#d6e1ee 34px,#d6e1ee 35px,transparent 35px);background-size:100% 36px}
+.recipe::before{content:"";position:absolute;top:0;bottom:0;left:44px;width:2px;background:#e9a7a2}
+.recipe h2{line-height:1.1;margin-bottom:18px;color:var(--red)}
+.recipe p{margin:0;font-size:18px}
+.recipe .sig{font-family:"Caveat",cursive;font-weight:700;color:var(--red);font-size:28px;margin-top:6px}
+.spread img{width:100%;height:400px;object-fit:cover;border:10px solid #fff;box-shadow:0 16px 34px rgba(70,40,10,.28);transform:rotate(1.4deg)}
+.spread p{margin:20px 4px 0;color:#3d2f20;font-weight:600;font-size:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;font-size:18px}
+/* shop */
+.chips{display:flex;gap:4px;flex-wrap:wrap;margin:18px 0 24px;border-bottom:3px solid var(--red);padding-left:4px}
+.chip{text-decoration:none;background:var(--wash);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:8px 15px 6px;font-weight:700;font-size:17px;color:var(--ink);margin-bottom:0}
+.chip:hover{background:var(--butter-2)}
+.chip.on{background:var(--fam,var(--red));border-color:var(--fam,var(--red));color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:30px 22px}
+.p .im{aspect-ratio:1;background:var(--wash);overflow:hidden;border-radius:4px;position:relative}
+.p .im img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.p:hover .im img{transform:scale(1.04)}
+.p .im .ph{height:100%;display:flex;align-items:center;justify-content:center;font:400 22px "Alfa Slab One",serif;color:var(--red);text-align:center;padding:12px}
+.ptag{flex:0 0 auto;background:var(--kraft);color:#fff;font-weight:800;font-size:14px;padding:4px 10px 4px 16px;clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%);white-space:nowrap}
+.tag{display:inline-block;background:var(--butter);color:var(--ink);border-radius:3px;font-size:14px;font-weight:800;padding:2px 7px}
+.tag.out{background:var(--ink);color:#fff}
+.p .im .tag{position:absolute;top:10px;left:10px}
+.hot{color:var(--red);font-weight:700}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(42,38,34,.6);z-index:40;display:flex;align-items:center;justify-content:center;padding:14px}
+.modal .box{background:#fff;border-radius:8px;max-width:800px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 24px 60px rgba(0,0,0,.35);border-top:10px solid var(--red)}
+.modal .box .im{background:var(--wash)}
+.modal .box .im img{width:100%;height:100%;object-fit:cover}
+.modal .box .b{padding:24px;display:flex;flex-direction:column;gap:14px}
+.x{position:absolute;right:10px;top:8px;background:#fff;border:2px solid var(--ink);border-radius:99px;width:36px;height:36px;font-size:18px;line-height:1}
+.sizes{display:flex;gap:8px;flex-wrap:wrap}
+.sz{border:2px solid var(--line);background:#fff;border-radius:6px;padding:8px 14px;text-align:left;min-width:118px}
+.sz b{display:block}
+.sz.on{border-color:var(--red);background:var(--red-2)}
+.sz:disabled{opacity:.45;cursor:default}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:6px;background:#fff;overflow:hidden}
+.qty button{border:0;background:var(--wash);width:38px;height:40px;font-size:18px;font-weight:800;color:var(--ink)}
+.qty input{width:46px;border:0;text-align:center;height:40px;font-size:16px;font-weight:700}
+/* cart & checkout */
+.lines .ln{display:grid;grid-template-columns:60px 1fr auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+.lines .ln img,.lines .ln .ph{width:60px;height:60px;border-radius:4px;object-fit:cover;background:var(--wash)}
+.sum{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:18px}
+.sum .t{font:400 22px "Alfa Slab One",serif}
+.progress{height:10px;background:var(--wash);border-radius:99px;overflow:hidden;margin-top:6px;border:1px solid var(--line)}
+.progress div{height:100%;background:var(--butter)}
+.layout{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;align-items:start}
+label.f{display:block;font-size:16.5px;font-weight:700;color:var(--ink)}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:5px;padding:11px 12px;border:2px solid var(--line);border-radius:6px;background:#fff;font-size:18px;color:var(--ink);font-weight:400}
+label.f input:focus,label.f textarea:focus{border-color:var(--red);outline:none}
+.fg{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}
+.opt{display:flex;gap:12px;align-items:center;border:2px solid var(--line);background:#fff;border-radius:6px;padding:11px 14px;cursor:pointer;width:100%;text-align:left;color:var(--ink)}
+.opt.on{border-color:var(--red);background:var(--red-2)}
+.opt .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--muted);flex:0 0 18px}
+.opt.on .dot{border-color:var(--red);background:radial-gradient(var(--red) 45%,transparent 50%)}
+.stores{columns:3 260px;column-gap:24px}
+.store{break-inside:avoid;margin-bottom:18px;font-size:17px}
+.store b{display:block;font:400 19px "Alfa Slab One",serif;color:var(--ink)}.store b a{color:var(--red)}
+footer{background:var(--red);color:#fbe9e6;margin-top:50px}
+footer::before{content:"";display:block;height:14px;background:var(--ging);background-color:#fff}
+footer .in{max-width:1180px;margin:0 auto;padding:30px 18px 18px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px;font-size:17.5px;line-height:1.7}
+footer a{color:#fff}
+footer h3{color:#fff;font-size:20px;margin-bottom:8px}
+.legal{font-size:15px;color:#f7dcd8;max-width:1180px;margin:0 auto;padding:0 18px 24px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:13px 20px;border-radius:6px;font-size:17px;display:none;z-index:60;max-width:92vw;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s .8s linear infinite;vertical-align:-3px}
+@keyframes s{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:900px){
+ .hero .in,.story,.two,.layout{grid-template-columns:1fr}.promise{grid-template-columns:1fr;gap:18px}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:8px 14px;border-bottom:3px solid var(--red)}
+ nav.open{display:flex}.menubtn{display:block;margin-left:auto}
+ .modal .box{grid-template-columns:1fr}.modal .box .im{max-height:300px;overflow:hidden}
+ footer .in{grid-template-columns:1fr}
+ header .in{gap:10px;padding:8px 12px}.brand img{width:72px;height:72px;flex-basis:72px}body.tuck .brand img{width:46px;height:46px;flex-basis:46px}.brand b{font-size:24px;white-space:normal}body.tuck .brand b{font-size:20px}.brand span{display:none}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:22px 14px}.p .nm{font-size:18.5px}
+ .recipe{padding:24px 20px 22px 52px}.recipe::before{left:36px}.snap{transform:rotate(1.5deg)}
+}
+@media (max-width:420px){.brand b{font-size:20px}body.tuck .brand b{font-size:17px}.cartbtn .w{display:none}.cartbtn{padding:8px 11px}.c2,.c3,.c4{grid-column:span 6}.lines .ln{grid-template-columns:48px 1fr auto}.lines .ln>div:last-child{grid-column:2/4;text-align:left}.chip{padding:8px 12px 6px;font-size:16px}}
+
+/* flavor families */
+.fam-sav{--fam:#4e6b33;--fam2:#e7eedf}.fam-hot{--fam:#a12b23;--fam2:#f7e1de}.fam-swt{--fam:#9b4a78;--fam2:#f6e4ee}.fam-cmb{--fam:#2e6a8a;--fam2:#e1edf3}.fam-pec{--fam:#c25a17;--fam2:#fbe6d6}
+.p{display:flex;flex-direction:column;background:#fff;border-radius:6px;box-shadow:0 0 0 1px var(--line);overflow:hidden;border-top:6px solid var(--fam)}
+.p .pimg{border:0;padding:0;background:none;display:block;width:100%;cursor:pointer}
+.p .im{border-radius:0}
+.p .fam{position:absolute;right:8px;bottom:8px;background:var(--fam);color:#fff;font-size:15px;font-weight:800;padding:3px 10px;border-radius:99px}
+.p .b{padding:12px 12px 4px}
+.p .nm{background:none;border:0;padding:0;text-align:left;cursor:pointer;color:var(--ink);font:400 21px/1.15 "Alfa Slab One",serif}
+.p .nm:hover{color:var(--fam)}
+.qa{display:flex;gap:6px;padding:8px 12px 12px;margin-top:auto;flex-wrap:wrap}
+.qbtn{flex:1 1 0;min-width:68px;display:flex;flex-direction:column;align-items:center;gap:1px;border:2px solid var(--fam);background:var(--fam2);color:var(--ink);border-radius:6px;padding:7px 4px;font-size:15px;font-weight:700;line-height:1.15}
+.qbtn b{font-size:18px}
+.qbtn:hover{background:var(--fam);color:#fff}
+.qbtn:disabled{opacity:.4;cursor:default}
+.mfam{align-self:flex-start;background:var(--fam);color:#fff;font-size:16px;font-weight:800;padding:4px 12px;border-radius:99px}
+.mquote{margin:0;background:var(--butter-2);border-left:5px solid var(--butter);padding:10px 14px;border-radius:4px}
+.mquote blockquote{margin:0;font:400 18px/1.3 "Alfa Slab One",serif}
+.mquote figcaption{font-size:15px;color:var(--muted);margin-top:4px}
+/* review wall */
+.reviews .in{grid-template-columns:1fr;gap:26px}
+.rvhead{max-width:44em;font-size:19px}
+.wall{columns:3 260px;column-gap:18px}
+.quote{break-inside:avoid;background:#fff;border-radius:6px;padding:18px 20px;margin:0 0 18px;border-left:6px solid var(--red);box-shadow:0 2px 0 rgba(120,80,20,.12)}
+.quote.q1{border-left-color:var(--pickle)}.quote.q2{border-left-color:var(--butter)}
+.quote blockquote{margin:0 0 10px;font:400 21px/1.3 "Alfa Slab One",serif;color:var(--ink)}
+.quote figcaption{color:var(--muted);font-size:16px}
+/* sticky cart bar */
+#cartbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;background:var(--ink);color:#fff;border-radius:10px;padding:10px 12px 10px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:520px;margin:0 auto}
+#cartbar[hidden]{display:none}
+#cartbar div{flex:1;display:flex;gap:10px;align-items:baseline}#cartbar span{color:#f3d9a0;font-weight:700}
+#cartbar .btn.pri{background:var(--butter);border-color:var(--butter);color:var(--ink)}
+@media (min-width:901px){#cartbar{left:auto;right:20px;bottom:20px;width:380px}}
+@media (max-width:900px){.qbtn{font-size:14px;min-width:56px}.qbtn b{font-size:16.5px}.p .b{padding:10px 10px 2px}.qa{padding:6px 10px 10px}.wall{columns:1}.modal{align-items:flex-end;padding:0}.modal .box{border-radius:14px 14px 0 0;max-height:94vh}main{padding-bottom:90px}}
+.shopintro{margin:12px 0 0;max-width:40em;font-size:20px;line-height:1.45;font-weight:600;color:var(--ink);border-left:6px solid var(--butter);padding:4px 0 4px 16px}
+@media (max-width:900px){.shopintro{font-size:17.5px}}
+</style>
+</head>
+<body>
+<div class="strip" id="strip">FREE SHIPPING ON ORDERS OF $95 OR MORE</div>
+<header><div class="in">
+ <a class="brand" href="#/"><img src="https://ojcttimxwjngbcbvqbfb.supabase.co/storage/v1/object/public/shop/logo.jpg" alt="Mama Hen's Southern Pantry logo"><div><b>Mama Hen’s</b><span>Southern Pantry</span></div></a>
+ <button class="menubtn" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Menu">☰</button>
+ <nav id="nav"><a href="#/">Home</a><a href="#/shop">Shop</a><a href="#/shop/party">Party Packs</a><a href="#/where">Where to Buy</a><a href="#/contact">Contact</a></nav>
+ <button class="cartbtn" onclick="go('#/cart')" aria-label="Cart"><span class="w">Cart</span> <span class="n" id="cartN">0</span></button>
+</div></header>
+<main id="main"><div class="card">Loading…</div></main>
+<footer><div class="in">
+ <div><h3>Mama Hen’s Southern Pantry</h3>Hand-seasoned pretzels and candied pecans, made fresh to order in Simpsonville, South Carolina.<br><a href="tel:8649013714">864-901-3714</a> or <a href="#/contact">send us a message</a></div>
+ <div><h3>Say hello</h3><a href="https://www.facebook.com/407207006094821" target="_blank" rel="noopener">Facebook</a><br><a href="https://www.instagram.com/mamahenssouthernpantry" target="_blank" rel="noopener">Instagram</a><br><a href="https://g.page/r/CWeRXuH4FWPnEB0/review" target="_blank" rel="noopener">★ Leave a Google review</a></div>
+ <div><h3>The fine print</h3><a href="flavors/">All flavors</a><br><a href="#/where">Where to buy</a><br><a href="#/privacy">Privacy policy</a><br><a href="#/terms">Terms and conditions</a></div>
+</div>
+<div class="legal">Processed and prepared by a home-based food production operation that is not subject to South Carolina’s food safety regulations. But made with love. © <span id="yr"></span> Mama Hen’s Southern Pantry.</div></footer>
+<div id="cartbar" hidden><div><b id="cbN"></b><span id="cbT"></span></div><button class="btn pri" onclick="go('#/cart')">View cart</button></div>
+<div id="toast"></div>
+<script>
+const API='https://ojcttimxwjngbcbvqbfb.supabase.co/functions/v1/shop';
+const IMG='https://ojcttimxwjngbcbvqbfb.supabase.co/storage/v1/object/public/shop/';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+(+n||0).toFixed(2);
+const money0=n=>'$'+((+n)%1?(+n).toFixed(2):(+n));
+const LBL={'8oz':'8oz bag','24oz':'24oz bag','6pk':'4oz 6-pack','pecan':'6oz bag','pecanJar':'Decorated pint jar'};
+const ORDER=['8oz','24oz','6pk','pecan','pecanJar'];
+const CATS=[['all','All'],['special','Specials'],['savory','Savory'],['spicy','Spicy'],['sweet','Sweet'],['combo','Combos'],['party','Party Packs'],['pecan','Candied Pecans']];
+const S={menu:null,err:'',cart:[],ck:{method:'ship',addr:{},service:'',rates:null,busy:false},cat:'all'};
+try{const c=JSON.parse(localStorage.getItem('mhShopCart')||'[]');if(Array.isArray(c))S.cart=c}catch(e){}
+try{const c=JSON.parse(localStorage.getItem('mhShopInfo')||'{}');if(c&&typeof c==='object')Object.assign(S.ck,c,{rates:null,busy:false})}catch(e){}
+function saveCart(){try{localStorage.setItem('mhShopCart',JSON.stringify(S.cart))}catch(e){}cartN()}
+function saveInfo(){try{const {name,email,phone,method,addr,note}=S.ck;localStorage.setItem('mhShopInfo',JSON.stringify({name,email,phone,method,addr,note}))}catch(e){}}
+function toast(m,bad){const t=$('#toast');t.textContent=m;t.style.background=bad?'#b4442f':'#2b2418';t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3500)}
+async function api(body){const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});return r.json()}
+const base=()=>location.pathname.replace(/[^/]*$/,'');
+function go(h){if(location.hash===h)route();else location.hash=h}
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* ---------- data ---------- */
+async function loadMenu(){try{S.menu=await api({action:'menu'});S.err=''}catch(e){S.err='Can’t load the shop right now. Please refresh in a minute.'}
+  if(S.menu){$('#strip').textContent=S.menu.banner||'';if(S.menu.test){const t=document.createElement('div');t.className='strip test';t.textContent='TEST SHOP — no real charges. Use card 4242 4242 4242 4242, any future date, any 3 digits.';$('#strip').after(t)}
+    const ok=new Set();S.menu.items.forEach(i=>Object.keys(i.sizes).forEach(k=>ok.add(i.pid+'|'+k)));S.cart=S.cart.filter(l=>ok.has(l.pid+'|'+l.item));saveCart()}
+  route()}
+const item=pid=>S.menu&&S.menu.items.find(i=>i.pid===pid);
+function inCat(i,c){if(c==='all')return true;if(c==='special')return !!i.special;if(c==='party')return !!i.sizes['6pk'];return (i.cat||'').split(',').includes(c)}
+function fromPrice(i,c){const ks=Object.keys(i.sizes).filter(k=>c==='party'?k==='6pk':true);return Math.min(...ks.map(k=>i.sizes[k].price))}
+function soldOut(i){return Object.values(i.sizes).every(s=>s.avail===0)}
+function cartN(){const n=S.cart.reduce((a,l)=>a+l.qty,0);$('#cartN').textContent=n;const b=$('#cartbar');if(!b)return;const h=location.hash;const show=n>0&&S.menu&&!/^#\/(cart|checkout|thanks)/.test(h);b.hidden=!show;if(show){$('#cbN').textContent=n+(n===1?' item':' items');$('#cbT').textContent=money(priced().sub)}}
+function priced(){let sub=0;const lines=S.cart.map(l=>{const i=item(l.pid),s=i&&i.sizes[l.item];if(!s)return null;sub+=s.price*l.qty;return {...l,i,s}}).filter(Boolean);return {lines,sub:Math.round(sub*100)/100}}
+function addToCart(pid,it,q){q=Math.max(1,Math.floor(+q||1));const i=item(pid),s=i.sizes[it];const ex=S.cart.find(l=>l.pid===pid&&l.item===it);const have=ex?ex.qty:0;
+  if(s.avail!=null&&have+q>s.avail){toast(`Sorry — only ${s.avail} ${LBL[it]}${s.avail===1?'':'s'} of ${i.name} left right now.`,true);return false}
+  if(ex)ex.qty+=q;else S.cart.push({pid,item:it,qty:q});saveCart();toast(`Added ${q} × ${i.name} ${LBL[it]} to your cart`);return true}
+function setQty(idx,q){q=Math.floor(+String(q).replace(/[^\d]/g,'')||0);const l=S.cart[idx];if(!l)return;
+  if(q<=0)S.cart.splice(idx,1);else{const s=item(l.pid).sizes[l.item];if(s.avail!=null&&q>s.avail){toast(`Only ${s.avail} left right now.`,true);q=s.avail}l.qty=q}
+  S.ck.rates=null;saveCart();route()}
+
+/* ---------- pages ---------- */
+function route(){
+  const h=location.hash||'#/';const [path,qs]=h.slice(1).split('?');const P=new URLSearchParams(qs||'');
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===h||(a.getAttribute('href')==='#/shop'&&h.startsWith('#/shop')&&h!=='#/shop/party')));
+  $('nav').classList.remove('open');
+  let html='';
+  if(path==='/review'){location.replace(REVIEW);return}
+  if(path.startsWith('/thanks'))html=thanks(P);
+  else if(!S.menu)html=S.err?`<div class="banner red">${esc(S.err)}</div>`:'<div class="card"><span class="spin"></span> Loading the Pantry…</div>';
+  else if(path==='/'||path==='')html=home();
+  else if(path.startsWith('/shop')){S.cat=path.split('/')[2]||'all';html=shop()}
+  else if(path.startsWith('/p/')){html=shop();setTimeout(()=>openProduct(decodeURIComponent(path.slice(3))),0)}
+  else if(path==='/cart')html=cart();
+  else if(path==='/checkout')html=checkout();
+  else if(path==='/where')html=where();
+  else if(path==='/contact')html=contact();
+  else if(path==='/privacy')html=privacy();
+  else if(path==='/terms')html=terms();
+  else html=home();
+  $('#main').innerHTML=html;
+  if(!path.startsWith('/p/'))window.scrollTo(0,0);
+  if(path==='/checkout')ckAfter();
+  cartN();
+}
+window.addEventListener('hashchange',route);
+
+function home(){
+  const fav=['honey-mustard','ranch-and-garlic','spicy-honey-mustard','churro'].map(item).filter(Boolean);
+  return `<section class="hero"><div class="in"><div><span class="hand">Fresh from Mama Hen’s kitchen</span>
+   <h1>Pretzels seasoned by hand, made fresh for every order.</h1>
+   <p>Mini twists tossed in one of ${S.menu.items.filter(i=>!(i.cat||'').includes('pecan')).length} small-batch seasonings, bagged fresh and shipped anywhere in the country. Give us 3–5 days to make yours.</p>
+   <div class="row mt" style="margin-top:24px"><a class="btn pri big" href="#/shop">Shop flavors</a><a class="btn big" href="#/shop/party">Party 6-packs</a></div></div>
+   <figure class="snap" style="margin:0"><img src="${IMG}banner.png" alt="Bags of Mama Hen's seasoned pretzels"><figcaption>Honey Mustard is the house favorite</figcaption></figure></div></section>
+  <div class="gingham" style="margin:0 calc(50% - 50vw)"></div>
+  <section class="promise">
+   <div><h3>Made when you order</h3><p>Nothing waits on a warehouse shelf. Your bags are seasoned and sealed after you check out.</p></div>
+   <div><h3>Shipped anywhere</h3><p>Free shipping on any order of ${money0(S.menu.free_ship_min)} or more, anywhere in the country.</p></div>
+   <div><h3>Free local pickup</h3><p>${S.menu.pickup?`Live near ${esc(S.menu.pickup)}? Choose pickup at checkout and skip shipping altogether.`:'Grab a bag at one of the shops on our <a href="#/where">where to buy</a> page.'}</p></div>
+  </section>
+  ${revBand()}
+  ${fav.length?`<div class="sechead"><h2>The ones people reorder</h2><a href="#/shop">See all ${S.menu.items.length} flavors</a></div><div class="grid">${fav.map(i=>pcard(i,'all')).join('')}</div>`:''}
+  <div class="storyband"><section class="story">
+   <div class="recipe"><h2>Who is Mama Hen?</h2><div class="ruled">
+    <p>Every batch starts with a sprinkle of love and a nod to family tradition. Mama Hen’s is named for my late grandmother, Adelle Hendrix, who her grandkids called Mama Hen. Her warmth and down-home spirit go into every crunchy twist.</p>
+    <p>Share a bag at a tailgate, pair one with your favorite craft beer, or sneak a handful at midnight. One handful and you’ll understand why Mama Hen would be proud.</p>
+    <div class="sig">Made with care, shared with love</div></div></div>
+   <div class="spread"><img src="${IMG}spread.png" alt="Mama Hen's party 6-packs spread on a table">
+    <p>Party packs make great gifts. Or keep a few 8oz bags to yourself, but fair warning: people tend to wish they’d gone big with the 24oz.</p></div>
+  </section></div>`}
+
+const REVIEW='https://g.page/r/CWeRXuH4FWPnEB0/review';
+const REVIEWS=[
+ {q:"Tried them in South Carolina and loved them, got back to Ohio and had to order more.",n:"Jeremy"},
+ {q:"The Movie Night Pretzels… are the best seasoned pretzels I’ve ever eaten.",n:"John Gault",pid:"movie-night-mix"},
+ {q:"I’m not a pretzel person, but these are my go-to snack! Boardwalk is my favorite.",n:"Laurie Bond",pid:"boardwalk-style"},
+ {q:"Best tasting pretzels ever. Just finished my bag of Sweet Thai Chili.",n:"Darrell L",pid:"sweet-thai-chili"},
+ {q:"Hands down the best pretzels you will ever eat! The Island Pineapple are by far my favorite.",n:"Jacob Foster",pid:"island-pineapple"},
+ {q:"My favorite pretzels! Orders filled quickly and they offer local pick up.",n:"Chrissy Kohler"},
+ {q:"The dill pickle and Buffalo Ranch pretzels are our favorites.",n:"Melanie Smith",pid:"dill-pickle"},
+ {q:"We get them all the time! Garlic Parm is our favorite!!",n:"Eileen B",pid:"garlic-parmesan"},
+ {q:"We love these pretzels and so do our customers!",n:"Lynda Ann Price, Highroads Tasting Room"},
+ {q:"Mama Hen’s has earned a permanent spot in our snack rotation.",n:"Scot Smith",pid:"movie-butter"},
+ {q:"Best pretzels I’ve ever had!!!!!!",n:"Sean Smith"},
+ {q:"The garlic parm is my favorite with the white cheddar in runner up!",n:"Jessica Riley",pid:"white-cheddar"},
+ {q:"Every single flavor I’ve had has been amazing. I usually buy 5+ bags at a time.",n:"Kaitlyn Shimek"},
+ {q:"Great variety of flavors in both savory or sweet options. 10/10 highly recommend.",n:"Colin Hambrook"},
+ {q:"There’s literally no bad flavor option. All of them are so creative.",n:"Lauren Danielson"},
+ {q:"Huge fan of the ranch and garlic and honey mustard. You can’t miss with any of the options.",n:"Brent Mill",pid:"honey-mustard"},
+ {q:"Love them!!",n:"Azaria Foster"},
+ {q:"These pretzels are absolutely delicious! Fast and courteous. Will definitely order again.",n:"Melanie Smith"}];
+for(let k=REVIEWS.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[REVIEWS[k],REVIEWS[j]]=[REVIEWS[j],REVIEWS[k]]} // new mix on every visit
+const revFor=pid=>REVIEWS.find(r=>r.pid===pid)||(pid==='buffalo-ranch'?REVIEWS.find(r=>r.pid==='dill-pickle'):pid==='ranch-and-garlic'?REVIEWS.find(r=>r.pid==='honey-mustard'):null);
+function revBand(){const pick=REVIEWS.slice(0,9);
+ return `<section class="reviews"><div class="in"><div class="rvhead"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+  <h2>78 Google reviews. A perfect 5.0.</h2>
+  <p>We’re a one-person, hand-made shop, and every Google review helps a neighbor find us. Tap the stars and tell folks which flavor got you.</p>
+  <a class="revbtn" href="${REVIEW}" target="_blank" rel="noopener"><span class="g">G</span>Leave a Google review</a></div>
+  <div class="wall">${pick.map((r,ix)=>{const it=r.pid&&item(r.pid);return `<figure class="quote q${ix%3}"><blockquote>“${esc(r.q)}”</blockquote><figcaption>${esc(r.n)}${it?` on <a href="#/p/${r.pid}">${esc(it.name)}</a>`:''}</figcaption></figure>`}).join('')}</div></div></section>`}
+const FAM={savory:['Savory','fam-sav'],spicy:['Spicy','fam-hot'],sweet:['Sweet','fam-swt'],combo:['Combo','fam-cmb'],pecan:['Candied pecans','fam-pec']};
+const fam=i=>{const c=(i.cat||'savory').split(',');return FAM[c.includes('spicy')?'spicy':c[0]]||FAM.savory};
+const SHORT={'8oz':'8oz','24oz':'24oz','6pk':'6-pack','pecan':'Bag','pecanJar':'Jar'};
+function quick(pid,k){if(addToCart(pid,k,1))route()}
+function pcard(i,c){const so=soldOut(i);const img=c==='party'&&i.img6?i.img6:i.img;const [fl,fc]=fam(i);
+  const ks=ORDER.filter(k=>i.sizes[k]&&(c!=='party'||k==='6pk'));
+  const open=`openProduct('${i.pid}'${c==='party'?",'6pk'":''})`;
+  return `<div class="p ${fc}"><button class="pimg" onclick="${open}" aria-label="See ${esc(i.name)}"><div class="im">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<div class="ph">${esc(i.name)}</div>`}${so?'<span class="tag out">Sold out</span>':i.special?`<span class="tag">${esc(i.special)}</span>`:''}<span class="fam">${fl}</span></div></button>
+  <div class="b"><button class="nm" onclick="${open}">${esc(i.name)}${c==='party'?' 6-pack':''}</button></div>
+  <div class="qa">${ks.map(k=>{const z=i.sizes[k];return `<button class="qbtn" ${z.avail===0?'disabled':''} onclick="quick('${i.pid}','${k}')" aria-label="Add one ${esc(i.name)} ${LBL[k]} to cart"><span>+ ${SHORT[k]}</span><b>${money0(z.price)}</b></button>`}).join('')}</div></div>`}
+function heatKey(n){let t=0,b=n;if(/^Extra Spicy /.test(b)){t=2;b=b.slice(12)}else if(/^Spicy /.test(b)){t=1;b=b.slice(6)}
+  if(/Extra Spiced/.test(b)){t=2;b=b.replace(/ & Extra Spiced/,'')}else if(/& Spiced/.test(b)){t=1;b=b.replace(/ & Spiced/,'')}return [b,t]}
+function byHeat(a,b){const [x,i]=heatKey(a.name),[y,j]=heatKey(b.name);return x.localeCompare(y)||i-j}
+function shop(){
+  const list=S.menu.items.filter(i=>inCat(i,S.cat)).sort(byHeat);
+  const cats=CATS.filter(([k])=>k!=='special'||S.menu.items.some(i=>i.special));
+  const intro={party:'Party size by the 6-pack — six 4oz bags of one flavor (not a variety pack). Perfect gifts for friends, neighbors, wedding guests, teachers and more.',pecan:'Candied pecans in a 6oz zipper bag or a decorated pint jar. Great for gifts!',combo:'Looking for variety…? Two flavors on every pretzel or in every bag.',sweet:'Some prefer savory, some prefer sweet.'}[S.cat]||'Mini twist pretzels, hand-seasoned and bagged after you order. Allow 3–5 days for us to make them.';
+  return `<h1>${S.cat==='all'?'The Pantry':esc((CATS.find(c=>c[0]===S.cat)||[])[1]||'The Pantry')}</h1><p class="shopintro">${intro}</p>
+  <div class="chips">${cats.map(([k,n])=>`<a class="chip${S.cat===k?' on':''} ${(FAM[k]||[])[1]||''}" href="#/shop${k==='all'?'':'/'+k}">${n}</a>`).join('')}</div>
+  ${list.length?`<div class="grid">${list.map(i=>pcard(i,S.cat)).join('')}</div>`:'<div class="card">Nothing on this shelf right now. Check back soon.</div>'}`}
+
+function openProduct(pid,pick){const i=item(pid);if(!i){toast('That flavor isn’t available right now.',true);return}
+  const ks=ORDER.filter(k=>i.sizes[k]);let sel=pick&&i.sizes[pick]?pick:(ks.find(k=>i.sizes[k].avail!==0)||ks[0]);let q=1;
+  const m=document.createElement('div');m.className='modal';
+  const draw=()=>{const s=i.sizes[sel],out=s.avail===0,img=sel==='6pk'&&i.img6?i.img6:i.img;
+    m.innerHTML=`<div class="box" style="position:relative"><button class="x" aria-label="Close">×</button><div class="im">${img?`<img src="${esc(img)}" alt="${esc(i.name)}">`:`<div class="ph" style="padding:60px 20px;font:400 26px \'Alfa Slab One\',serif;text-align:center;color:#a12b23">${esc(i.name)}</div>`}</div>
+    <div class="b"><div class="mfam ${fam(i)[1]}">${fam(i)[0]}</div><h2>${esc(i.name)}</h2>${i.special?`<div><span class="tag">${esc(i.special)}</span></div>`:''}<p class="small" style="margin:0">${esc(i.blurb)}</p><p class="small" style="margin:6px 0 0"><a href="flavors/${i.pid}/">More about ${esc(i.name)} ›</a></p>${(()=>{const r=revFor(i.pid);return r?`<figure class="mquote"><blockquote>“${esc(r.q)}”</blockquote><figcaption>${esc(r.n)}, on Google ★★★★★</figcaption></figure>`:''})()}
+    <div><div class="tiny muted" style="font-weight:700;margin-bottom:6px">SIZE</div><div class="sizes">${ks.map(k=>{const z=i.sizes[k];return `<button class="sz${k===sel?' on':''}" data-k="${k}" ${z.avail===0?'disabled':''}><b>${LBL[k]}</b>${z.price<z.reg?`<s class="tiny muted">${money0(z.reg)}</s> `:''}${money0(z.price)}${z.avail===0?' · sold out':''}</button>`}).join('')}</div></div>
+    <div class="row"><div class="qty"><button data-d="-1" aria-label="One less">−</button><input id="mq" type="text" inputmode="numeric" value="${q}" aria-label="Quantity"><button data-d="1" aria-label="One more">+</button></div>
+    <button class="btn pri" id="madd" ${out?'disabled':''}>${out?'Sold out':'Add to cart · '+money(s.price*q)}</button></div>
+    <div class="tiny muted">Made fresh to order. Allow 3–5 days before it ships.</div></div></div>`;
+    m.querySelector('.x').onclick=close;m.querySelectorAll('.sz').forEach(b=>b.onclick=()=>{sel=b.dataset.k;draw()});
+    m.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{q=Math.max(1,q+(+b.dataset.d));draw()});
+    const qi=m.querySelector('#mq');qi.onchange=()=>{q=Math.max(1,Math.floor(+qi.value.replace(/[^\d]/g,'')||1));draw()};qi.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();qi.onchange()}};
+    m.querySelector('#madd').onclick=()=>{q=Math.max(1,Math.floor(+qi.value.replace(/[^\d]/g,'')||q));if(addToCart(i.pid,sel,q))close()}};
+  const close=()=>{m.remove();document.removeEventListener('keydown',esck);if(location.hash.startsWith('#/p/'))history.replaceState(null,'','#/shop')};
+  const esck=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',esck);
+  m.addEventListener('click',e=>{if(e.target===m)close()});draw();document.body.appendChild(m)}
+
+function lineRow(l,idx,edit){const img=l.item==='6pk'&&l.i.img6?l.i.img6:l.i.img;
+  return `<div class="ln">${img?`<img src="${esc(img)}" alt="">`:'<div class="ph"></div>'}<div><b>${esc(l.i.name)}</b><div class="small muted">${LBL[l.item]} · ${money0(l.s.price)} each</div></div>
+  ${edit?`<div class="qty"><button onclick="setQty(${idx},${l.qty-1})" aria-label="One less">−</button><input type="text" inputmode="numeric" value="${l.qty}" onchange="setQty(${idx},this.value)" onkeydown="if(event.key==='Enter')this.blur()" aria-label="Quantity"><button onclick="setQty(${idx},${l.qty+1})" aria-label="One more">+</button></div>`:`<div class="small">× ${l.qty}</div>`}
+  <div style="text-align:right;font-weight:600">${money(l.s.price*l.qty)}</div></div>`}
+function freeBar(sub){const min=S.menu.free_ship_min,left=Math.max(0,min-sub);
+  return left>0?`<div class="small mt">You’re <b>${money(left)}</b> away from free shipping.<div class="progress"><div style="width:${Math.min(100,sub/min*100)}%"></div></div></div>`:`<div class="banner green mt">🎉 Your order ships free!</div>`}
+function cart(){const P=priced();
+  if(!P.lines.length)return `<div class="card" style="max-width:560px;margin:20px auto;text-align:center"><h2>Your cart is empty</h2><p class="muted">Let’s fix that.</p><a class="btn pri" href="#/shop">Shop pretzels</a></div>`;
+  return `<h1 class="mb">Your cart</h1><div class="layout"><div class="card lines">${P.lines.map((l,ix)=>lineRow(l,S.cart.indexOf(S.cart.find(c=>c.pid===l.pid&&c.item===l.item)),true)).join('')}
+   <div class="row mt"><a class="btn ghost" href="#/shop">← Keep shopping</a></div></div>
+   <div class="card"><div class="sum"><span>Subtotal</span><b>${money(P.sub)}</b><span class="muted">Shipping</span><span class="muted">next step</span></div>${freeBar(P.sub)}
+   <button class="btn pri big mt" style="width:100%" onclick="go('#/checkout')">Checkout</button><div class="tiny muted mt">Made fresh to order — please allow 3–5 days before it ships.</div></div></div>`}
+
+/* ---------- checkout ---------- */
+const F=(id,lbl,cls,val,extra='')=>`<label class="f ${cls}">${lbl}<input id="${id}" value="${esc(val||'')}" ${extra}></label>`;
+function checkout(){const P=priced();if(!P.lines.length){setTimeout(()=>go('#/cart'),0);return ''}
+  if(S.menu.open===false)return `<div class="banner gold">The shop is closed for orders right now. Please check back soon!</div>`;
+  const C=S.ck,A=C.addr||{};if(!S.menu.pickup)C.method='ship';
+  return `<h1 class="mb">Checkout</h1><div class="layout"><div>
+  <div class="card"><h3>Your info</h3><div class="fg mt">${F('cName','Full name','c3',C.name,'autocomplete="name"')}${F('cEmail','Email (for your receipt)','c3',C.email,'type="email" autocomplete="email"')}${F('cPhone','Phone (optional)','c3',C.phone,'type="tel" autocomplete="tel"')}</div></div>
+  <div class="card mt"><h3>How do you want it?</h3><div class="two mt" style="gap:10px">
+   <button class="opt${C.method==='ship'?' on':''}" onclick="S.ck.method='ship';ckKeep();route()"><span class="dot"></span><span><b>Ship it to me</b><br><span class="small muted">USPS or UPS Ground</span></span></button>
+   ${S.menu.pickup?`<button class="opt${C.method==='pickup'?' on':''}" onclick="S.ck.method='pickup';ckKeep();route()"><span class="dot"></span><span><b>Local pickup — free</b><br><span class="small muted">${esc(S.menu.pickup)} · we’ll email when it’s ready</span></span></button>`:''}</div>
+   ${C.method==='ship'?`<div class="fg mt">${F('aStreet','Street address','c6',A.street1,'autocomplete="address-line1"')}${F('aStreet2','Apt, suite, etc. (optional)','c6',A.street2,'autocomplete="address-line2"')}${F('aCity','City','c3',A.city,'autocomplete="address-level2"')}${F('aState','State','c1" style="grid-column:span 1',A.state,'maxlength="2" autocomplete="address-level1" placeholder="SC"')}${F('aZip','ZIP','c2',A.zip,'inputmode="numeric" maxlength="10" autocomplete="postal-code"')}</div>
+   <div id="rates" class="mt"></div>`:''}</div>
+  <div class="card mt"><label class="f">Note for Mama Hen (optional)<textarea id="cNote" rows="2" maxlength="500">${esc(C.note||'')}</textarea></label></div>
+  </div>
+  <div class="card"><h3>Your order</h3><div class="lines">${P.lines.map(l=>lineRow(l,0,false)).join('')}</div>
+   <div class="sum mt"><span>Subtotal</span><b>${money(P.sub)}</b><span>${C.method==='pickup'?'Pickup':'Shipping'}</span><b id="shipAmt">${C.method==='pickup'?'Free':'—'}</b><span class="t">Total</span><span class="t" id="totAmt">${C.method==='pickup'?money(P.sub):'—'}</span></div>
+   ${C.method==='ship'?freeBar(P.sub):''}
+   <div id="ckErr"></div>
+   <button class="btn pri big mt" id="payBtn" style="width:100%" onclick="pay()">🔒 Pay with card</button>
+   <div class="tiny muted mt">You’ll pay on Stripe’s secure checkout page (cards, Apple Pay, Google Pay). Have a promo code? You can enter it there. Your card number never touches our site.</div></div></div>`}
+function ckKeep(){const v=id=>{const e=document.getElementById(id);return e?e.value.trim():undefined};const C=S.ck;
+  for(const [k,id] of [['name','cName'],['email','cEmail'],['phone','cPhone'],['note','cNote']]){const x=v(id);if(x!==undefined)C[k]=x}
+  if($('#aStreet')){const na={name:C.name,street1:v('aStreet'),street2:v('aStreet2'),city:v('aCity'),state:(v('aState')||'').toUpperCase(),zip:v('aZip')};
+    if(JSON.stringify(na)!==JSON.stringify(C.addr))C.rates=null;C.addr=na}
+  saveInfo()}
+function addrReady(){const A=S.ck.addr||{};return A.street1&&A.city&&/^[A-Za-z]{2}$/.test(A.state||'')&&/^\d{5}/.test(A.zip||'')}
+function ckAfter(){document.querySelectorAll('#main input,#main textarea').forEach(e=>e.addEventListener('change',()=>{ckKeep();if(S.ck.method==='ship'){if(!S.ck.rates)getRates();else drawRates()}}));
+  if(S.ck.method==='ship'){if(S.ck.rates)drawRates();else getRates()}}
+let rateSeq=0;
+async function getRates(){const box=$('#rates');if(!box)return;ckKeep();
+  if(!addrReady()){box.innerHTML='<div class="small muted">Shipping prices show here once your address is filled in.</div>';drawTotals();return}
+  const my=++rateSeq;box.innerHTML='<div class="small"><span class="spin"></span> Getting shipping prices…</div>';
+  let r;try{r=await api({action:'rates',cart:S.cart,address:S.ck.addr,phone:S.ck.phone,email:S.ck.email})}catch(e){r={error:'Couldn’t get shipping prices. Check your internet and try again.'}}
+  if(my!==rateSeq)return;
+  if(r.problems){box.innerHTML=`<div class="banner red">${r.problems.map(esc).join('<br>')}<br><a href="#/cart">Fix your cart</a></div>`;return}
+  if(r.error){box.innerHTML=`<div class="banner red">${esc(r.error)}</div>`;S.ck.rates=null;drawTotals();return}
+  S.ck.rates=r;if(!r.opts.find(o=>o.code===S.ck.service))S.ck.service=r.opts[0].code;drawRates()}
+function drawRates(){const box=$('#rates'),r=S.ck.rates;if(!box||!r)return;
+  box.innerHTML=`<div class="tiny muted" style="font-weight:700;margin-bottom:6px">SHIPPING${r.boxes>1?` · ${r.boxes} boxes`:''}</div><div style="display:grid;gap:8px">${r.opts.map(o=>`<button class="opt${o.code===S.ck.service?' on':''}" onclick="S.ck.service='${o.code}';drawRates()"><span class="dot"></span><span class="sp"><b>${esc(o.name)}</b>${o.days?`<br><span class="small muted">about ${o.days} business day${o.days>1?'s':''} in transit</span>`:''}</span><b>${o.price?money(o.price):'Free'}</b></button>`).join('')}</div>`;drawTotals()}
+function drawTotals(){const P=priced();let sh=null;if(S.ck.method==='pickup')sh=0;else if(S.ck.rates){const o=S.ck.rates.opts.find(x=>x.code===S.ck.service);sh=o?o.price:null}
+  if($('#shipAmt'))$('#shipAmt').textContent=sh==null?'—':sh?money(sh):'Free';if($('#totAmt'))$('#totAmt').textContent=sh==null?'—':money(P.sub+sh)}
+async function pay(){ckKeep();const C=S.ck,err=m=>{$('#ckErr').innerHTML=`<div class="banner red mt">${m}</div>`};$('#ckErr').innerHTML='';
+  if(!C.name){err('Please type your name.');return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(C.email||'')){err('Please type a good email so we can send your receipt.');return}
+  if(C.method==='ship'){if(!addrReady()){err('Please fill in your full shipping address.');return}if(!C.rates){await getRates();if(!S.ck.rates){err('Please pick a shipping option.');return}}}
+  const b=$('#payBtn');b.disabled=true;b.innerHTML='<span class="spin"></span> Opening secure checkout…';
+  let r;try{r=await api({action:'checkout',cart:S.cart,name:C.name,email:C.email,phone:C.phone,method:C.method,address:C.addr,service:C.service,note:C.note,base:base()})}catch(e){r={error:'Couldn’t reach checkout. Check your internet and try again.'}}
+  if(r.url){location.href=r.url;return}
+  b.disabled=false;b.innerHTML='🔒 Pay with card';err(r.problems?r.problems.map(esc).join('<br>')+'<br><a href="#/cart">Fix your cart</a>':esc(r.error||'Something went wrong. Please try again.'))}
+
+/* ---------- thanks ---------- */
+function thanks(P){const id=P.get('o'),s=P.get('s');if(!id||!s)return home();
+  setTimeout(async()=>{let tries=0,o=null;while(tries++<8){try{const r=await api({action:'order',id,s});o=r.order;if(o&&o.status!=='pending')break}catch(e){}await new Promise(r=>setTimeout(r,2000))}
+    const box=$('#thx');if(!box)return;
+    if(!o){box.innerHTML='<div class="banner gold">We couldn’t load your order details, but if you finished paying, your receipt email is on its way. Questions? Call 864-901-3714.</div>';return}
+    if(o.status==='pending'){box.innerHTML='<div class="banner gold">We haven’t seen your payment go through yet. If you closed the payment page early, your cart is still saved — <a href="#/cart">go back to your cart</a>.</div>';return}
+    S.cart=[];saveCart();
+    box.innerHTML=`<h1>Thank you, ${esc(String(o.name).split(' ')[0])}! 🎉</h1><p>Your order <b>#${esc(o.no)}</b> is in. A receipt is on its way to <b>${esc(o.email)}</b>.</p>
+     <p>Every bag is seasoned and bagged by hand, so please allow <b>3–5 days</b>${o.method==='pickup'?'. We’ll email you when it’s ready to pick up.':' before it ships. We’ll email you when it’s being made and again with tracking when it ships.'}</p>
+     <div class="lines">${(o.lines||[]).map(l=>`<div class="ln" style="grid-template-columns:1fr auto"><div>${l.qty} × <b>${esc(l.name)}</b> <span class="muted small">${esc(l.label||LBL[l.item])}</span></div><div>${money(l.qty*l.price)}</div></div>`).join('')}</div>
+     <div class="sum mt"><span>Subtotal</span><b>${money(o.subtotal)}</b><span>${o.method==='pickup'?'Pickup':esc(o.ship_label||'Shipping')}</span><b>${o.ship_paid?money(o.ship_paid):'Free'}</b>${+o.discount?`<span>Discount</span><b>−${money(o.discount)}</b>`:''}<span class="t">Total paid</span><span class="t">${money(o.total)}</span></div>
+     <div class="banner gold mt"><b>Once you’ve tried them,</b> a quick Google review would mean the world to this little shop. Just tap the stars and name your favorite flavor.</div><div class="row mt"><a class="revbtn" style="margin-top:0" href="${REVIEW}" target="_blank" rel="noopener"><span class="g">G</span>Leave a Google review</a><a class="btn" href="#/shop">Keep shopping</a></div>`},0);
+  return `<div class="card" style="max-width:640px;margin:10px auto" id="thx"><span class="spin"></span> Checking your order…</div>`}
+
+/* ---------- info pages ---------- */
+const STORES=[["Begley's Butcher Block", "215 North Main Street Unit 3-B", "Simpsonville, SC 29681", "https://begleysbutcher.com/"], ["AM/PM Farms, Butchery & Market", "202 S Weston Street", "Fountain Inn, SC 29644", "https://www.facebook.com/upstategrowersmarket/"], ["AM/PM Farms, Butchery & Market #3", "164 S Main Street", "Travelers Rest, SC 29690", "https://www.facebook.com/upstategrowersmarket/"], ["Smoke N Brew", "1553 North Pleasantburg Drive", "Greenville, SC 29609", "https://smoke-n-brew.site/"], ["Smoke N Brew II", "1401 Woodruff Road", "Greenville, SC 29615", "https://www.facebook.com/p/Smoke-n-Brew-II-61552806085676/"], ["Smoke N Brew 3 James Island", "815 Folly Road", "Charleston, SC 29412", "https://www.facebook.com/p/Smoke-n-Brew-James-Island-100057259226205/"], ["The Drop-In Store", "709 N Main Street", "Greenville, SC 29609", "https://www.facebook.com/thedropinstore/"], ["The Preserve at Verdae (Golf Pro Shop)", "650 Verdae Boulevard", "Greenville, SC 29607", "https://www.thepreserveatverdae.com/"], ["Greenville Beer Exchange", "7 South Laurens Street", "Greenville, SC 29601", "https://gbx.beer/"], ["The Community Tap - Trailside", "147 Welborn Street Suite B4", "Greenville, SC 29601", "https://thecommunitytap.com/trailside-location/"], ["Swamp Fox Distilling", "128 Exchange Street", "Pendleton, SC 29670", "https://www.swampfoxdistilling.com/"], ["The Community Tap", "217 Wade Hampton Blvd", "Greenville, SC 29609", "https://thecommunitytap.com/north-main-location/"], ["Staggs Nursery", "3010 Locust Hill Road", "Taylors, SC 29687", "https://www.staggsgardencenter.com/"], ["The Community Tap - Travelers Rest", "321 South Main Street", "Travelers Rest, SC 29690", "https://thecommunitytap.com/travelers-rest/"], ["Keg & Cellar - Beer & Wine Store + Bar", "5844 Reidville Road", "Moore, SC 29369", "https://kegandcellar.com/"], ["Vape Pro", "6003 Wade Hampton Blvd", "Taylors, SC 29687", "http://www.vapeprosc.com/"], ["Swamp Rabbit Brewery", "26 S Main Street", "Travelers Rest, SC 29690", "https://www.theswamprabbitbrewery.com/"], ["Divine South Market", "1941 Clements Ferry Road Suite E", "Charleston, SC 29492", ""], ["Sandy Flat Convenience Store", "5102 Mt. View Rd Hwy 290", "Taylors, SC 29687", ""], ["Poppington's Gourmet Popcorn & Sweets", "30 South Main Street", "Greenville, SC 29601", "https://poppingtons.com/"], ["New York Butcher Shoppe", "502 Nexton Square Drive", "Summerville, SC 29486", "https://www.nybutcher.com/nexton"], ["Spinx Market & Eatery", "659 South Main St.", "Greenville, SC 29601", "https://spinxmarket.com/"], ["Illuminati Glass Gallery & Smoke Shop #1", "425 Devine Street", "Columbia, SC 29205", "https://www.illuminatisc.com/"], ["Illuminati Glass Gallery & Smoke Shop #2", "509 Walnut Street", "Camden, SC 29020", "https://www.illuminatisc.com/"], ["The Packing House", "3603 Plyler Mill Rd", "Monroe, NC 28112", "https://thepackinghousenc.com/"], ["The Pub For What Ales You", "105 New Plaza Drive C", "Greenville, SC 29617", "https://thepubforwhatalesyou.com/"], ["Blue Petal Co.", "1800 Chesterfield Dr", "Belmont, NC 28012", ""]];
+function where(){const s=STORES.slice().sort((a,b)=>a[0].localeCompare(b[0]));
+  return `<h1>Where to buy</h1><p class="muted">Find some of our products inside these local spots — or <a href="#/shop">we can ship to you</a>.</p>
+  <div class="card mt"><div class="stores">${s.map(x=>`<div class="store"><b>${x[3]?`<a href="${esc(x[3])}" target="_blank" rel="noopener">${esc(x[0])}</a>`:esc(x[0])}</b><a href="https://maps.google.com/?q=${encodeURIComponent(x.join(', '))}" target="_blank" rel="noopener">${esc(x[1])}<br>${esc(x[2])}</a></div>`).join('')}</div></div>`}
+function contact(){return `<div class="two"><div class="card"><div class="eyebrow">Let’s talk pretzels…</div><h1 class="mt mb">Send us a message</h1>
+  <div id="cOut"></div><label class="f">Name<input id="mName" autocomplete="name" value="${esc(S.ck.name||'')}"></label>
+  <label class="f mt">Email<input id="mEmail" type="email" autocomplete="email" value="${esc(S.ck.email||'')}"></label>
+  <label class="f mt">Message<textarea id="mMsg" rows="5" maxlength="3000"></textarea></label>
+  <input id="mWeb" tabindex="-1" autocomplete="off" style="position:absolute;left:-5000px" aria-hidden="true">
+  <button class="btn pri mt" id="mSend" onclick="sendMsg()">Send</button></div>
+  <div class="card"><h2 class="mb">Hours</h2><div class="hours"><span>Mon–Sat</span><span>9:00 am – 5:00 pm</span><span>Sun</span><span>Closed</span></div>
+  <p class="mt">Simpsonville, SC<br>📞 <a href="tel:8649013714">864-901-3714</a></p>
+  <p><a href="https://www.facebook.com/407207006094821" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/mamahenssouthernpantry" target="_blank" rel="noopener">Instagram</a></p>
+  <p class="small muted">Love our products? <a href="https://g.page/r/CWeRXuH4FWPnEB0/review" target="_blank" rel="noopener">Please review us on Google.</a></p></div></div>`}
+async function sendMsg(){const b=$('#mSend'),o=$('#cOut');b.disabled=true;b.innerHTML='<span class="spin"></span> Sending…';
+  let r;try{r=await api({action:'contact',name:$('#mName').value,email:$('#mEmail').value,message:$('#mMsg').value,website:$('#mWeb').value})}catch(e){r={error:'Couldn’t send. Check your internet and try again.'}}
+  b.disabled=false;b.textContent='Send';if(r.ok){o.innerHTML='<div class="banner green mb">Thanks! Your message was sent — we’ll get back to you soon.</div>';$('#mMsg').value=''}else o.innerHTML=`<div class="banner red mb">${esc(r.error||'Couldn’t send.')}</div>`}
+function privacy(){return `<div class="card" style="max-width:800px;margin:0 auto"><h1 class="mb">Privacy Policy</h1>
+ <p>Mama Hen’s Southern Pantry is a small, family-run business. We only collect what we need to make and deliver your order.</p>
+ <h3>What we collect</h3><p>When you order, we collect your name, email, phone number (optional) and shipping address. When you send us a message, we collect your name, email and message.</p>
+ <h3>How we use it</h3><p>To make, ship and email you about your order (receipt, “being made,” and shipping/tracking emails), and to answer your messages. We don’t sell or rent your information, and we don’t send marketing emails unless you ask us to.</p>
+ <h3>Payments</h3><p>Card payments are handled by Stripe on their secure checkout page. Your card number never touches our website, and we never see or store it.</p>
+ <h3>Who else sees it</h3><p>Only the services that help us run the shop: Stripe (payments), the shipping carrier and our label service (to ship your order), and our email service (to send order emails).</p>
+ <h3>Cookies</h3><p>We don’t use advertising or tracking cookies. Your cart is saved in your own browser so it’s still there when you come back.</p>
+ <h3>Questions</h3><p>Call 864-901-3714 or <a href="#/contact">send us a message</a> and we’ll help — including removing your information.</p></div>`}
+function terms(){return `<div class="card" style="max-width:800px;margin:0 auto"><h1 class="mb">Terms &amp; Conditions</h1>
+ <h3>Made to order</h3><p>Every order is seasoned and bagged by hand after you order. Please allow 3–5 days for us to make it before it ships or is ready for pickup.</p>
+ <h3>Shipping</h3><p>We ship within the United States by USPS Ground Advantage or UPS Ground. Shipping is free on orders of ${S.menu?money0(S.menu.free_ship_min):'$95'} or more (before shipping). Delivery times are the carrier’s estimates.</p>
+ <h3>Local pickup</h3><p>Local pickup is free in Simpsonville, SC. We’ll email you when your order is ready.</p>
+ <h3>Problems with your order</h3><p>Because our food is made fresh, we can’t take returns — but if something arrives damaged or isn’t right, contact us within 7 days and we’ll make it right.</p>
+ <h3>Allergens</h3><p>Our pretzels contain wheat, and many contain milk; some contain soy or sesame. Candied pecans contain tree nuts and eggs. Each flavor lists its allergens. Everything is made in a home kitchen that also handles these allergens.</p>
+ <h3>Cottage food</h3><p>Processed and prepared by a home-based food production operation that is not subject to South Carolina’s food safety regulations.</p>
+ <h3>Prices</h3><p>Prices are in US dollars.</p></div>`}
+
+addEventListener('scroll',()=>document.body.classList.toggle('tuck',scrollY>60),{passive:true});
+cartN();route();loadMenu();
+</script>
+</body>
+</html>
