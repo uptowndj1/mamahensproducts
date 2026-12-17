@@ -352,7 +352,7 @@ const short=b=>{let t=String(b||'').replace(/\s*Contains:.*$/,'').replace(/^Mini
 function pcard(i,c){const so=soldOut(i);const img=c==='party'&&i.img6?i.img6:i.img;const [fl,fc]=fam(i);
   const ks=ORDER.filter(k=>i.sizes[k]&&(c!=='party'||k==='6pk'));
   const open=`openProduct('${i.pid}'${c==='party'?",'6pk'":''})`;
-  return `<div class="p ${fc}"><button class="pimg" onclick="${open}" aria-label="See ${esc(i.name)}"><div class="im">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<div class="ph">${esc(i.name)}</div>`}${so?'<span class="tag out">Sold out</span>':i.special?`<span class="tag">${esc(i.special)}</span>`:''}<span class="fam">${fl}</span></div></button>
+  return `<div class="p ${fc}"><button class="pimg" onclick="${open}" aria-label="See ${esc(i.name)}"><div class="im">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<div class="ph">${esc(i.name)}</div>`}${i.hold?'<span class="tag out">Coming back soon</span>':so?'<span class="tag out">Sold out</span>':i.special?`<span class="tag">${esc(i.special)}</span>`:''}<span class="fam">${fl}</span></div></button>
   <div class="b"><button class="nm" onclick="${open}">${esc(i.name)}${c==='party'?' 6-pack':''}</button><p class="pd">${esc(short(i.blurb))}</p></div>
   <div class="qa">${ks.map(k=>{const z=i.sizes[k];return `<button class="qbtn" ${z.avail===0?'disabled':''} onclick="quick('${i.pid}','${k}')" aria-label="Add one ${esc(i.name)} ${LBL[k]} to cart"><span>+ ${SHORT[k]}</span><b>${money0(z.price)}</b></button>`}).join('')}</div></div>`}
 function heatKey(n){let t=0,b=n;if(/^Extra Spicy /.test(b)){t=2;b=b.slice(12)}else if(/^Spicy /.test(b)){t=1;b=b.slice(6)}
@@ -374,7 +374,7 @@ function openProduct(pid,pick){const i=item(pid);if(!i){toast('That flavor isn�
     <div class="b"><div class="mfam ${fam(i)[1]}">${fam(i)[0]}</div><h2>${esc(i.name)}</h2>${i.special?`<div><span class="tag">${esc(i.special)}</span></div>`:''}<p class="small" style="margin:0">${esc(i.blurb)}</p><p class="small" style="margin:6px 0 0"><a href="flavors/${i.pid}/">More about ${esc(i.name)} ›</a></p>${(()=>{const r=revFor(i.pid);return r?`<figure class="mquote"><blockquote>“${esc(r.q)}”</blockquote><figcaption>${esc(r.n)}, on Google ★★★★★</figcaption></figure>`:''})()}
     <div><div class="tiny muted" style="font-weight:700;margin-bottom:6px">SIZE</div><div class="sizes">${ks.map(k=>{const z=i.sizes[k];return `<button class="sz${k===sel?' on':''}" data-k="${k}" ${z.avail===0?'disabled':''}><b>${LBL[k]}</b>${z.price<z.reg?`<s class="tiny muted">${money0(z.reg)}</s> `:''}${money0(z.price)}${z.avail===0?' · sold out':''}</button>`}).join('')}</div></div>
     <div class="row"><div class="qty"><button data-d="-1" aria-label="One less">−</button><input id="mq" type="text" inputmode="numeric" value="${q}" aria-label="Quantity"><button data-d="1" aria-label="One more">+</button></div>
-    <button class="btn pri" id="madd" ${out?'disabled':''}>${out?'Sold out':'Add to cart · '+money(s.price*q)}</button></div>
+    <button class="btn pri" id="madd" ${out?'disabled':''}>${out?(i.hold?'Coming back soon':'Sold out'):'Add to cart · '+money(s.price*q)}</button></div>
     <div class="tiny muted">Made fresh to order. Allow 3–5 days before it ships.</div></div></div>`;
     m.querySelector('.x').onclick=close;m.querySelectorAll('.sz').forEach(b=>b.onclick=()=>{sel=b.dataset.k;draw()});
     m.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{q=Math.max(1,q+(+b.dataset.d));draw()});
