@@ -181,6 +181,7 @@ footer h3{color:#fff;font-size:20px;margin-bottom:8px}
 .p .b{padding:12px 12px 4px}
 .p .nm{background:none;border:0;padding:0;text-align:left;cursor:pointer;color:var(--ink);font:400 21px/1.15 "Alfa Slab One",serif}
 .p .nm:hover{color:var(--fam)}
+.p .pd{margin:6px 0 0;font-size:16px;line-height:1.45;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .qa{display:flex;gap:6px;padding:8px 12px 12px;margin-top:auto;flex-wrap:wrap}
 .qbtn{flex:1 1 0;min-width:68px;display:flex;flex-direction:column;align-items:center;gap:1px;border:2px solid var(--fam);background:var(--fam2);color:var(--ink);border-radius:6px;padding:7px 4px;font-size:15px;font-weight:700;line-height:1.15}
 .qbtn b{font-size:18px}
@@ -347,11 +348,12 @@ const FAM={savory:['Savory','fam-sav'],spicy:['Spicy','fam-hot'],sweet:['Sweet',
 const fam=i=>{const c=(i.cat||'savory').split(',');return FAM[c.includes('spicy')?'spicy':c[0]]||FAM.savory};
 const SHORT={'8oz':'8oz','24oz':'24oz','6pk':'6-pack','pecan':'Bag','pecanJar':'Jar'};
 function quick(pid,k){if(addToCart(pid,k,1))route()}
+const short=b=>{let t=String(b||'').replace(/\s*Contains:.*$/,'').replace(/^Mini Twist seasoned pretzels (covered in |with )?/i,'').trim();return t?t[0].toUpperCase()+t.slice(1):''};
 function pcard(i,c){const so=soldOut(i);const img=c==='party'&&i.img6?i.img6:i.img;const [fl,fc]=fam(i);
   const ks=ORDER.filter(k=>i.sizes[k]&&(c!=='party'||k==='6pk'));
   const open=`openProduct('${i.pid}'${c==='party'?",'6pk'":''})`;
   return `<div class="p ${fc}"><button class="pimg" onclick="${open}" aria-label="See ${esc(i.name)}"><div class="im">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<div class="ph">${esc(i.name)}</div>`}${so?'<span class="tag out">Sold out</span>':i.special?`<span class="tag">${esc(i.special)}</span>`:''}<span class="fam">${fl}</span></div></button>
-  <div class="b"><button class="nm" onclick="${open}">${esc(i.name)}${c==='party'?' 6-pack':''}</button></div>
+  <div class="b"><button class="nm" onclick="${open}">${esc(i.name)}${c==='party'?' 6-pack':''}</button><p class="pd">${esc(short(i.blurb))}</p></div>
   <div class="qa">${ks.map(k=>{const z=i.sizes[k];return `<button class="qbtn" ${z.avail===0?'disabled':''} onclick="quick('${i.pid}','${k}')" aria-label="Add one ${esc(i.name)} ${LBL[k]} to cart"><span>+ ${SHORT[k]}</span><b>${money0(z.price)}</b></button>`}).join('')}</div></div>`}
 function heatKey(n){let t=0,b=n;if(/^Extra Spicy /.test(b)){t=2;b=b.slice(12)}else if(/^Spicy /.test(b)){t=1;b=b.slice(6)}
   if(/Extra Spiced/.test(b)){t=2;b=b.replace(/ & Extra Spiced/,'')}else if(/& Spiced/.test(b)){t=1;b=b.replace(/ & Spiced/,'')}return [b,t]}
