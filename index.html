@@ -181,6 +181,7 @@ footer h3{color:#fff;font-size:20px;margin-bottom:8px}
 .p .b{padding:12px 12px 4px}
 .p .nm{background:none;border:0;padding:0;text-align:left;cursor:pointer;color:var(--ink);font:400 21px/1.15 "Alfa Slab One",serif}
 .p .nm:hover{color:var(--fam)}
+.srch{margin:0 0 18px}.srch input{width:100%;max-width:560px;font:inherit;font-size:18px;padding:12px 16px;border:2px solid var(--line);border-radius:12px;background:#fff}.srch input:focus{outline:none;border-color:var(--red)}
 .p .pd{margin:6px 0 0;font-size:16px;line-height:1.45;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .qa{display:flex;gap:6px;padding:8px 12px 12px;margin-top:auto;flex-wrap:wrap}
 .qbtn{flex:1 1 0;min-width:68px;display:flex;flex-direction:column;align-items:center;gap:1px;border:2px solid var(--fam);background:var(--fam2);color:var(--ink);border-radius:6px;padding:7px 4px;font-size:15px;font-weight:700;line-height:1.15}
@@ -363,8 +364,14 @@ function shop(){
   const cats=CATS.filter(([k])=>k!=='special'||S.menu.items.some(i=>i.special));
   const intro={party:'Party size by the 6-pack — six 4oz bags of one flavor (not a variety pack). Perfect gifts for friends, neighbors, wedding guests, teachers and more.',pecan:'Candied pecans in a 6oz zipper bag or a decorated pint jar. Great for gifts!',combo:'Looking for variety…? Two flavors on every pretzel or in every bag.',sweet:'Some prefer savory, some prefer sweet.'}[S.cat]||'Mini twist pretzels, hand-seasoned and bagged after you order. Allow 3–5 days for us to make them.';
   return `<h1>${S.cat==='all'?'The Pantry':esc((CATS.find(c=>c[0]===S.cat)||[])[1]||'The Pantry')}</h1><p class="shopintro">${intro}</p>
-  <div class="chips">${cats.map(([k,n])=>`<a class="chip${S.cat===k?' on':''} ${(FAM[k]||[])[1]||''}" href="#/shop${k==='all'?'':'/'+k}">${n}</a>`).join('')}</div>
-  ${list.length?`<div class="grid">${list.map(i=>pcard(i,S.cat)).join('')}</div>`:'<div class="card">Nothing on this shelf right now. Check back soon.</div>'}`}
+  <div class="chips">${cats.map(([k,n])=>`<a class="chip${S.cat===k?' on':''} ${(FAM[k]||[])[1]||''}" href="#/shop${k==='all'?'':'/'+k}" onclick="S.q=''">${n}</a>`).join('')}</div>
+  <div class="srch"><input id="sq" type="search" placeholder="Search flavors — try “ranch”, “cheese” or “spicy”" aria-label="Search flavors" value="${esc(S.q||'')}" oninput="srch(this.value)" autocomplete="off"></div>
+  <div id="sgrid">${S.q?sres(S.q):list.length?`<div class="grid">${list.map(i=>pcard(i,S.cat)).join('')}</div>`:'<div class="card">Nothing on this shelf right now. Check back soon.</div>'}</div>`}
+function sres(v){const w=v.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if(!w.length){const l=S.menu.items.filter(i=>inCat(i,S.cat)).sort(byHeat);return `<div class="grid">${l.map(i=>pcard(i,S.cat)).join('')}</div>`}
+  const l=S.menu.items.filter(i=>{const t=(i.name+' '+short(i.blurb)+' '+fam(i)[0]+' '+(i.cat||'')).toLowerCase().replace(/jalapeño/g,'jalapeno jalapeño');return w.every(x=>t.includes(x))}).sort(byHeat);
+  return l.length?`<p class="small" style="margin:0 0 10px">${l.length} flavor${l.length>1?'s':''} found</p><div class="grid">${l.map(i=>pcard(i,'all')).join('')}</div>`:`<div class="card">No flavors match “${esc(v.trim())}”. Try another word, like “cheese”, “sweet” or “dill”.</div>`}
+function srch(v){S.q=v;const g=document.getElementById('sgrid');if(g)g.innerHTML=sres(v)}
 
 function openProduct(pid,pick){const i=item(pid);if(!i){toast('That flavor isn’t available right now.',true);return}
   const ks=ORDER.filter(k=>i.sizes[k]);let sel=pick&&i.sizes[pick]?pick:(ks.find(k=>i.sizes[k].avail!==0)||ks[0]);let q=1;
