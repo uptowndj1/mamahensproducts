@@ -229,6 +229,8 @@ footer h3{color:#fff;font-size:20px;margin-bottom:8px}
 <div id="cartbar" hidden><div><b id="cbN"></b><span id="cbT"></span></div><button class="btn pri" onclick="go('#/cart')">View cart</button></div>
 <div id="toast"></div>
 <script>
+try{if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(x){caches.delete(x)})})}catch(e){}
+
 const API='https://ojcttimxwjngbcbvqbfb.supabase.co/functions/v1/shop';
 const IMG='https://ojcttimxwjngbcbvqbfb.supabase.co/storage/v1/object/public/shop/';
 const $=s=>document.querySelector(s);
