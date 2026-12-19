@@ -270,8 +270,18 @@ function setQty(idx,q){q=Math.floor(+String(q).replace(/[^\d]/g,'')||0);const l=
   S.ck.rates=null;saveCart();route()}
 
 /* ---------- pages ---------- */
+let firstHit=true;
+function logVisit(path){try{
+  if(/[?&]nocount/.test(location.search)){localStorage.setItem('mhNoCount','1');toast('This device won’t be counted as a visitor anymore.')}
+  if(localStorage.getItem('mhNoCount')||navigator.webdriver)return;
+  let v=localStorage.getItem('mhVisitor');if(!v){v=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()).replace(/-/g,'').slice(0,24);localStorage.setItem('mhVisitor',v)}
+  let ref='';if(firstHit&&document.referrer){try{const u=new URL(document.referrer);if(u.host!==location.host)ref=u.host}catch(e){}}firstHit=false;
+  const page=(path.replace(/^\//,'')||'home').split('?')[0].slice(0,60);
+  fetch('https://ojcttimxwjngbcbvqbfb.supabase.co/rest/v1/shop_visits',{method:'POST',keepalive:true,headers:{'content-type':'application/json',apikey:'sb_publishable_T1_kT6jkC79dnRKnvKdzyg_GBHVvO-w',Prefer:'return=minimal'},body:JSON.stringify({visitor:v,page,ref:ref.slice(0,120),device:/Mobi|Android|iPhone/i.test(navigator.userAgent)?'phone':'computer'})}).catch(()=>{})
+}catch(e){}}
 function route(){
   const h=location.hash||'#/';const [path,qs]=h.slice(1).split('?');const P=new URLSearchParams(qs||'');
+  if(!path.startsWith('/review'))logVisit(decodeURIComponent(path));
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===h||(a.getAttribute('href')==='#/shop'&&h.startsWith('#/shop')&&h!=='#/shop/party')));
   $('nav').classList.remove('open');
   let html='';
@@ -494,7 +504,7 @@ function privacy(){return `<div class="card" style="max-width:800px;margin:0 aut
  <h3>How we use it</h3><p>To make, ship and email you about your order (receipt, “being made,” and shipping/tracking emails), and to answer your messages. We don’t sell or rent your information, and we don’t send marketing emails unless you ask us to.</p>
  <h3>Payments</h3><p>Card payments are handled by Stripe on their secure checkout page. Your card number never touches our website, and we never see or store it.</p>
  <h3>Who else sees it</h3><p>Only the services that help us run the shop: Stripe (payments), the shipping carrier and our label service (to ship your order), and our email service (to send order emails).</p>
- <h3>Cookies</h3><p>We don’t use advertising or tracking cookies. Your cart is saved in your own browser so it’s still there when you come back.</p>
+ <h3>Cookies</h3><p>We don’t use advertising or tracking cookies. We keep a simple count of visits (which pages are viewed and on what kind of device) so we know how the shop is doing. It isn’t tied to your name and isn’t shared with anyone. Your cart is saved in your own browser so it’s still there when you come back.</p>
  <h3>Questions</h3><p>Call 864-901-3714 or <a href="#/contact">send us a message</a> and we’ll help — including removing your information.</p></div>`}
 function terms(){return `<div class="card" style="max-width:800px;margin:0 auto"><h1 class="mb">Terms &amp; Conditions</h1>
  <h3>Made to order</h3><p>Every order is seasoned and bagged by hand after you order. Please allow 3–5 days for us to make it before it ships or is ready for pickup.</p>
