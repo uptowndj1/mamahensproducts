@@ -387,6 +387,7 @@ function srt(l){return S.sort==='best'?l.sort((a,b)=>(b.sold||0)-(a.sold||0)||by
 function srch(v){S.q=v;const g=document.getElementById('sgrid');if(g)g.innerHTML=sres(v)}
 
 function openProduct(pid,pick){const i=item(pid);if(!i){toast('That flavor isn’t available right now.',true);return}
+  if(!location.hash.startsWith('#/p/'))logVisit('/p/'+pid);
   const ks=ORDER.filter(k=>i.sizes[k]);let sel=pick&&i.sizes[pick]?pick:(ks.find(k=>i.sizes[k].avail!==0)||ks[0]);let q=1;
   const m=document.createElement('div');m.className='modal';
   const draw=()=>{const s=i.sizes[sel],out=s.avail===0,img=sel==='6pk'&&i.img6?i.img6:i.img;
