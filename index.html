@@ -363,7 +363,7 @@ function revBand(){const pick=REVIEWS.slice(0,9);
 const FAM={savory:['Savory','fam-sav'],spicy:['Spicy','fam-hot'],sweet:['Sweet','fam-swt'],combo:['Combo','fam-cmb'],pecan:['Candied pecans','fam-pec']};
 const fam=i=>{const c=(i.cat||'savory').split(',');return FAM[c.includes('spicy')?'spicy':c[0]]||FAM.savory};
 const SHORT={'8oz':'8oz','24oz':'24oz','6pk':'6-pack','pecan':'Bag','pecanJar':'Jar'};
-function quick(pid,k){if(addToCart(pid,k,1))route()}
+function quick(pid,k){if(addToCart(pid,k,1)){logVisit('/p/'+pid);route()}} // picking a flavor straight from the grid counts as looking at it (same 30-minute rule)
 const short=b=>{let t=String(b||'').replace(/\s*Contains:.*$/,'').replace(/^Mini Twist seasoned pretzels (covered in |with )?/i,'').trim();return t?t[0].toUpperCase()+t.slice(1):''};
 function pcard(i,c){const so=soldOut(i);const img=c==='party'&&i.img6?i.img6:i.img;const [fl,fc]=fam(i);
   const ks=ORDER.filter(k=>i.sizes[k]&&(c!=='party'||k==='6pk'));
