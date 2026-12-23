@@ -213,7 +213,7 @@ footer h3{color:#fff;font-size:20px;margin-bottom:8px}
 @media (max-width:900px){.shopintro{font-size:17.5px}}
 </style>
 </head>
-<body>
+<body><script src="/holiday.js"></script>
 <div class="strip" id="strip">FREE SHIPPING ON ORDERS OF $95 OR MORE</div>
 <header><div class="in">
  <a class="brand" href="#/"><img src="https://ojcttimxwjngbcbvqbfb.supabase.co/storage/v1/object/public/shop/logo.jpg" alt="Mama Hen's Southern Pantry logo"><div><b>Mama Hen’s</b><span>Southern Pantry</span></div></a>
@@ -497,7 +497,7 @@ function contact(){return `<div class="two"><div class="card"><div class="eyebro
   <label class="f mt">Message<textarea id="mMsg" rows="5" maxlength="3000"></textarea></label>
   <input id="mWeb" tabindex="-1" autocomplete="off" style="position:absolute;left:-5000px" aria-hidden="true">
   <button class="btn pri mt" id="mSend" onclick="sendMsg()">Send</button></div>
-  <div class="card"><h2 class="mb">Hours</h2><div class="hours"><span>Mon–Sat</span><span>9:00 am – 5:00 pm</span><span>Sun</span><span>Closed</span></div>
+  <div class="card"><h2 class="mb">Hours</h2><div class="hours"><span>Mon–Sat</span><span>9:00 am – 5:00 pm</span><span>Sun</span><span>Closed</span></div>${window.MH_HOLIDAY?`<div class="banner gold mt"><b>Holiday hours:</b> ${esc(window.MH_HOLIDAY)}</div>`:''}
   <p class="mt">Simpsonville, SC<br>📞 <a href="tel:8649013714">864-901-3714</a></p>
   <p><a href="https://www.facebook.com/407207006094821" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/mamahenssouthernpantry" target="_blank" rel="noopener">Instagram</a></p>
   <p class="small muted">Love our products? <a href="https://g.page/r/CWeRXuH4FWPnEB0/review" target="_blank" rel="noopener">Please review us on Google.</a></p></div></div>`}
