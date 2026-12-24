@@ -433,7 +433,7 @@ function checkout(){const P=priced();if(!P.lines.length){setTimeout(()=>go('#/ca
   <div class="card mt"><h3>How do you want it?</h3><div class="two mt" style="gap:10px">
    <button class="opt${C.method==='ship'?' on':''}" onclick="S.ck.method='ship';ckKeep();route()"><span class="dot"></span><span><b>Ship it to me</b><br><span class="small muted">USPS or UPS Ground</span></span></button>
    ${S.menu.pickup?`<button class="opt${C.method==='pickup'?' on':''}" onclick="S.ck.method='pickup';ckKeep();route()"><span class="dot"></span><span><b>Local pickup — free</b><br><span class="small muted">${esc(S.menu.pickup)} · we’ll email when it’s ready</span></span></button>`:''}</div>
-   ${C.method==='ship'?`<div class="fg mt">${F('aStreet','Street address','c6',A.street1,'autocomplete="address-line1"')}${F('aStreet2','Apt, suite, etc. (optional)','c6',A.street2,'autocomplete="address-line2"')}${F('aCity','City','c3',A.city,'autocomplete="address-level2"')}${F('aState','State','c1" style="grid-column:span 1',A.state,'maxlength="2" autocomplete="address-level1" placeholder="SC"')}${F('aZip','ZIP','c2',A.zip,'inputmode="numeric" maxlength="10" autocomplete="postal-code"')}</div>
+   ${C.method==='ship'?`<div class="fg mt">${F('aName','Ship to: first and last name','c6',A.toName??'','autocomplete="shipping name" placeholder="Leave blank if it’s you. For a gift, the person getting it."')}${F('aStreet','Street address','c6',A.street1,'autocomplete="address-line1"')}${F('aStreet2','Apt, suite, etc. (optional)','c6',A.street2,'autocomplete="address-line2"')}${F('aCity','City','c3',A.city,'autocomplete="address-level2"')}${F('aState','State','c1" style="grid-column:span 1',A.state,'maxlength="2" autocomplete="address-level1" placeholder="SC"')}${F('aZip','ZIP','c2',A.zip,'inputmode="numeric" maxlength="10" autocomplete="postal-code"')}</div>
    <div id="rates" class="mt"></div>`:''}</div>
   <div class="card mt"><label class="f">Note for Mama Hen (optional)<textarea id="cNote" rows="2" maxlength="500">${esc(C.note||'')}</textarea></label></div>
   </div>
@@ -446,7 +446,7 @@ function checkout(){const P=priced();if(!P.lines.length){setTimeout(()=>go('#/ca
 function ckKeep(){const v=id=>{const e=document.getElementById(id);return e?e.value.trim():undefined};const C=S.ck;
   for(const [k,id] of [['first','cFirst'],['last','cLast'],['email','cEmail'],['phone','cPhone'],['note','cNote']]){const x=v(id);if(x!==undefined)C[k]=x}
   if(C.first!==undefined||C.last!==undefined)C.name=[C.first,C.last].map(x=>String(x||'').trim()).filter(Boolean).join(' ');
-  if($('#aStreet')){const na={name:C.name,street1:v('aStreet'),street2:v('aStreet2'),city:v('aCity'),state:(v('aState')||'').toUpperCase(),zip:v('aZip')};
+  if($('#aStreet')){const tn=v('aName')||'';const na={name:tn||C.name,toName:tn,street1:v('aStreet'),street2:v('aStreet2'),city:v('aCity'),state:(v('aState')||'').toUpperCase(),zip:v('aZip')};
     if(JSON.stringify(na)!==JSON.stringify(C.addr))C.rates=null;C.addr=na}
   saveInfo()}
 function addrReady(){const A=S.ck.addr||{};return A.street1&&A.city&&/^[A-Za-z]{2}$/.test(A.state||'')&&/^\d{5}/.test(A.zip||'')}
