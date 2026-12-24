@@ -429,7 +429,7 @@ function checkout(){const P=priced();if(!P.lines.length){setTimeout(()=>go('#/ca
   if(S.menu.open===false)return `<div class="banner gold">The shop is closed for orders right now. Please check back soon!</div>`;
   const C=S.ck,A=C.addr||{};if(!S.menu.pickup)C.method='ship';
   return `<h1 class="mb">Checkout</h1><div class="layout"><div>
-  <div class="card"><h3>Your info</h3><div class="fg mt">${F('cName','Full name','c3',C.name,'autocomplete="name"')}${F('cEmail','Email (for your receipt)','c3',C.email,'type="email" autocomplete="email"')}${F('cPhone','Phone (optional)','c3',C.phone,'type="tel" autocomplete="tel"')}</div></div>
+  <div class="card"><h3>Your info</h3><div class="fg mt">${F('cFirst','First name','c3',C.first??String(C.name||'').split(' ')[0],'autocomplete="given-name"')}${F('cLast','Last name','c3',C.last??String(C.name||'').split(' ').slice(1).join(' '),'autocomplete="family-name"')}${F('cEmail','Email (for your receipt)','c3',C.email,'type="email" autocomplete="email"')}${F('cPhone','Phone (optional)','c3',C.phone,'type="tel" autocomplete="tel"')}</div></div>
   <div class="card mt"><h3>How do you want it?</h3><div class="two mt" style="gap:10px">
    <button class="opt${C.method==='ship'?' on':''}" onclick="S.ck.method='ship';ckKeep();route()"><span class="dot"></span><span><b>Ship it to me</b><br><span class="small muted">USPS or UPS Ground</span></span></button>
    ${S.menu.pickup?`<button class="opt${C.method==='pickup'?' on':''}" onclick="S.ck.method='pickup';ckKeep();route()"><span class="dot"></span><span><b>Local pickup — free</b><br><span class="small muted">${esc(S.menu.pickup)} · we’ll email when it’s ready</span></span></button>`:''}</div>
@@ -444,7 +444,8 @@ function checkout(){const P=priced();if(!P.lines.length){setTimeout(()=>go('#/ca
    <button class="btn pri big mt" id="payBtn" style="width:100%" onclick="pay()">🔒 Pay with card</button>
    <div class="tiny muted mt">You’ll pay on Stripe’s secure checkout page (cards, Apple Pay, Google Pay). Have a promo code? You can enter it there. Your card number never touches our site.</div></div></div>`}
 function ckKeep(){const v=id=>{const e=document.getElementById(id);return e?e.value.trim():undefined};const C=S.ck;
-  for(const [k,id] of [['name','cName'],['email','cEmail'],['phone','cPhone'],['note','cNote']]){const x=v(id);if(x!==undefined)C[k]=x}
+  for(const [k,id] of [['first','cFirst'],['last','cLast'],['email','cEmail'],['phone','cPhone'],['note','cNote']]){const x=v(id);if(x!==undefined)C[k]=x}
+  if(C.first!==undefined||C.last!==undefined)C.name=[C.first,C.last].map(x=>String(x||'').trim()).filter(Boolean).join(' ');
   if($('#aStreet')){const na={name:C.name,street1:v('aStreet'),street2:v('aStreet2'),city:v('aCity'),state:(v('aState')||'').toUpperCase(),zip:v('aZip')};
     if(JSON.stringify(na)!==JSON.stringify(C.addr))C.rates=null;C.addr=na}
   saveInfo()}
@@ -465,7 +466,7 @@ function drawRates(){const box=$('#rates'),r=S.ck.rates;if(!box||!r)return;
 function drawTotals(){const P=priced();let sh=null;if(S.ck.method==='pickup')sh=0;else if(S.ck.rates){const o=S.ck.rates.opts.find(x=>x.code===S.ck.service);sh=o?o.price:null}
   if($('#shipAmt'))$('#shipAmt').textContent=sh==null?'—':sh?money(sh):'Free';if($('#totAmt'))$('#totAmt').textContent=sh==null?'—':money(P.sub+sh)}
 async function pay(){ckKeep();const C=S.ck,err=m=>{$('#ckErr').innerHTML=`<div class="banner red mt">${m}</div>`};$('#ckErr').innerHTML='';
-  if(!C.name){err('Please type your name.');return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(C.email||'')){err('Please type a good email so we can send your receipt.');return}
+  if(!String(C.first||'').trim()||!String(C.last||'').trim()){err('Please type your first and last name, so the post office can get it to you.');return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(C.email||'')){err('Please type a good email so we can send your receipt.');return}
   if(C.method==='ship'){if(!addrReady()){err('Please fill in your full shipping address.');return}if(!C.rates){await getRates();if(!S.ck.rates){err('Please pick a shipping option.');return}}}
   const b=$('#payBtn');b.disabled=true;b.innerHTML='<span class="spin"></span> Opening secure checkout…';
   let r;try{r=await api({action:'checkout',cart:S.cart,name:C.name,email:C.email,phone:C.phone,method:C.method,address:C.addr,service:C.service,note:C.note,base:base()})}catch(e){r={error:'Couldn’t reach checkout. Check your internet and try again.'}}
