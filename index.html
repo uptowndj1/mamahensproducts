@@ -297,7 +297,7 @@ function route(){
   if(path.startsWith('/thanks'))html=thanks(P);
   else if(!S.menu)html=S.err?`<div class="banner red">${esc(S.err)}</div>`:'<div class="card"><span class="spin"></span> Loading the Pantry…</div>';
   else if(path==='/'||path==='')html=home();
-  else if(path==='/story'){html=home();[250,900].forEach(t=>setTimeout(()=>{const e=document.getElementById('story');if(e&&location.hash==='#/story')e.scrollIntoView({behavior:t<500?'auto':'smooth',block:'start'})},t))}
+  else if(path==='/story'){html=home();[250,900].forEach(t=>setTimeout(()=>{const e=document.getElementById('story');if(e&&location.hash==='#/story'){const hd=document.querySelector('header');window.scrollTo({top:e.getBoundingClientRect().top+scrollY-(hd?hd.offsetHeight:0)-24,behavior:t<500?'auto':'smooth'})}},t))}
   else if(path.startsWith('/shop')){S.cat=path.split('/')[2]||'all';html=shop()}
   else if(path.startsWith('/p/')){html=shop();setTimeout(()=>openProduct(decodeURIComponent(path.slice(3))),0)}
   else if(path==='/cart')html=cart();
