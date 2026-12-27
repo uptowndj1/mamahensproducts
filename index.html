@@ -40,6 +40,8 @@ body.tuck .brand b{font-size:26px}
 .brand span{font:400 19px/1 "Alfa Slab One",serif;color:var(--red);display:block;margin-top:6px;letter-spacing:.01em}
 nav{display:flex;gap:2px;margin-left:auto;align-items:center}
 nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;padding:8px 11px;border-bottom:3px solid transparent}
+nav a{white-space:nowrap}#story{scroll-margin-top:150px}
+@media (min-width:901px) and (max-width:1200px){nav a{font-size:15.5px;padding:8px 7px}.brand b{font-size:30px}.brand span{font-size:16px}.brand img{width:92px;height:92px;flex-basis:92px}}
 nav a:hover{color:var(--red)}nav a.on{border-bottom-color:var(--red);color:var(--red)}
 .cartbtn{background:var(--red);color:#fff;border:0;border-radius:6px;padding:10px 16px;font-size:17px;font-weight:700;display:flex;gap:7px;align-items:center;white-space:nowrap}
 .cartbtn:hover{background:var(--red-d)}
@@ -295,7 +297,7 @@ function route(){
   if(path.startsWith('/thanks'))html=thanks(P);
   else if(!S.menu)html=S.err?`<div class="banner red">${esc(S.err)}</div>`:'<div class="card"><span class="spin"></span> Loading the Pantry…</div>';
   else if(path==='/'||path==='')html=home();
-  else if(path==='/story'){html=home();setTimeout(()=>{const e=document.getElementById('story');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},60)}
+  else if(path==='/story'){html=home();[250,900].forEach(t=>setTimeout(()=>{const e=document.getElementById('story');if(e&&location.hash==='#/story')e.scrollIntoView({behavior:t<500?'auto':'smooth',block:'start'})},t))}
   else if(path.startsWith('/shop')){S.cat=path.split('/')[2]||'all';html=shop()}
   else if(path.startsWith('/p/')){html=shop();setTimeout(()=>openProduct(decodeURIComponent(path.slice(3))),0)}
   else if(path==='/cart')html=cart();
