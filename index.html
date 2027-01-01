@@ -146,6 +146,7 @@ main{max-width:1180px;margin:0 auto;padding:26px 18px 60px}
 label.f{display:block;font-size:16.5px;font-weight:700;color:var(--ink)}
 label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:5px;padding:11px 12px;border:2px solid var(--line);border-radius:6px;background:#fff;font-size:18px;color:var(--ink);font-weight:400}
 label.f input:focus,label.f textarea:focus{border-color:var(--red);outline:none}
+.zipbox{border:2px solid var(--line);border-radius:6px;padding:12px 14px;background:#fff}.zipbox input{width:130px;margin:6px 0;padding:10px 12px;border:2px solid var(--line);border-radius:6px;font-size:18px;background:#fff}.zipbox input:focus{border-color:var(--red);outline:none}.zipbox .sum{font-size:17px}
 .fg{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
 .c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}
 .opt{display:flex;gap:12px;align-items:center;border:2px solid var(--line);background:#fff;border-radius:6px;padding:11px 14px;cursor:pointer;width:100%;text-align:left;color:var(--ink)}
@@ -249,7 +250,7 @@ const S={menu:null,err:'',cart:[],ck:{method:'ship',addr:{},service:'',rates:nul
 try{const c=JSON.parse(localStorage.getItem('mhShopCart')||'[]');if(Array.isArray(c))S.cart=c}catch(e){}
 try{const c=JSON.parse(localStorage.getItem('mhShopInfo')||'{}');if(c&&typeof c==='object')Object.assign(S.ck,c,{rates:null,busy:false})}catch(e){}
 function saveCart(){try{localStorage.setItem('mhShopCart',JSON.stringify(S.cart))}catch(e){}cartN()}
-function saveInfo(){try{const {name,email,phone,method,addr,note}=S.ck;localStorage.setItem('mhShopInfo',JSON.stringify({name,email,phone,method,addr,note}))}catch(e){}}
+function saveInfo(){try{const {name,email,phone,method,addr,note,zip}=S.ck;localStorage.setItem('mhShopInfo',JSON.stringify({name,email,phone,method,addr,note,zip}))}catch(e){}}
 function toast(m,bad){const t=$('#toast');t.textContent=m;t.style.background=bad?'#b4442f':'#2b2418';t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3500)}
 async function api(body){const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});return r.json()}
 const base=()=>location.pathname.replace(/[^/]*$/,'');
@@ -309,7 +310,7 @@ function route(){
   else html=home();
   $('#main').innerHTML=html;
   if(!path.startsWith('/p/')&&path!=='/story')window.scrollTo(0,0);
-  if(path==='/checkout')ckAfter();
+  if(path==='/checkout')ckAfter();if(path==='/cart')shipAfter();
   cartN();
 }
 window.addEventListener('hashchange',route);
@@ -425,8 +426,45 @@ function cart(){const P=priced();
   if(!P.lines.length)return `<div class="card" style="max-width:560px;margin:20px auto;text-align:center"><h2>Your cart is empty</h2><p class="muted">Let’s fix that.</p><a class="btn pri" href="#/shop">Shop pretzels</a></div>`;
   return `<h1 class="mb">Your cart</h1><div class="layout"><div class="card lines">${P.lines.map((l,ix)=>lineRow(l,S.cart.indexOf(S.cart.find(c=>c.pid===l.pid&&c.item===l.item)),true)).join('')}
    <div class="row mt"><a class="btn ghost" href="#/shop">← Keep shopping</a></div></div>
-   <div class="card"><div class="sum"><span>Subtotal</span><b>${money(P.sub)}</b><span class="muted">Shipping</span><span class="muted">next step</span></div>${freeBar(P.sub)}
+   <div class="card"><div class="sum"><span>Subtotal</span><b>${money(P.sub)}</b><span>Shipping</span><b id="cShip">${P.sub>=S.menu.free_ship_min?'Free':'—'}</b></div>${shipBox(P.sub)}${freeBar(P.sub)}
    <button class="btn pri big mt" style="width:100%" onclick="go('#/checkout')">Checkout</button><div class="tiny muted mt">Made fresh to order — please allow 3–5 days before it ships.</div></div></div>`}
+
+/* ---------- shipping price from just a ZIP ---------- */
+// zip/NN.json (first 2 digits) lists each city with the last 3 digits of its ZIPs; UPS needs the city to give a price.
+const ZC={};
+async function zipCity(z){const k=z.slice(0,2);if(!ZC[k])ZC[k]=await fetch(base()+'zip/'+k+'.json').then(r=>{if(r.status===404)return {};if(!r.ok)throw 0;return r.json()});
+  for(const [n,a] of Object.entries(ZC[k]))for(let i=0;i<a.length;i+=3)if(a.substr(i,3)===z.slice(2)){const j=n.lastIndexOf(',');return {city:n.slice(0,j),state:n.slice(j+1)}}
+  return null}
+const cartKey=()=>S.cart.map(l=>l.pid+'|'+l.item+'|'+l.qty).sort().join(';');
+function shipBox(sub){if(sub>=S.menu.free_ship_min)return '';
+  return `<div class="zipbox mt"><label for="zipIn"><b>See your shipping price</b></label><div class="row"><input id="zipIn" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="ZIP code" value="${esc(S.ck.zip||'')}" aria-describedby="zipOut"></div><div id="zipOut" aria-live="polite"></div>${S.menu.pickup?`<div class="small muted">Near ${esc(S.menu.pickup)}? Local pickup is free.</div>`:''}</div>`}
+let zipSeq=0,zipT=0;const zipMemo={};
+function shipAfter(){const i=$('#zipIn');if(!i)return;
+  i.oninput=()=>{const z=i.value.replace(/\D/g,'').slice(0,5);if(z!==i.value)i.value=z;zipSeq++;S.ck.zip=z;$('#zipOut').innerHTML='';$('#cShip').textContent='—';if(z.length===5){saveInfo();zipPrice()}};
+  i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(i.value.length===5)zipPrice();else $('#zipOut').innerHTML='<div class="small">Please type all 5 digits.</div>'}};
+  if(/^\d{5}$/.test(S.ck.zip||''))zipPrice(600)}
+async function zipPrice(wait){const z=S.ck.zip,k=z+'#'+cartKey(),my=++zipSeq;clearTimeout(zipT);
+  const say=h=>{const o=$('#zipOut');if(my===zipSeq&&o)o.innerHTML=h};
+  if(!zipMemo[k]){say('<div class="small"><span class="spin"></span> Getting shipping prices…</div>');
+    if(wait){await new Promise(r=>{zipT=setTimeout(r,wait)});if(my!==zipSeq)return}
+    let r;try{const c=await zipCity(z);if(!c){say('<div class="small">We can’t find that ZIP code. Please check it.</div>');return}
+      r=await api({action:'rates',cart:S.cart,address:{street1:'1 Main St',city:c.city,state:c.state,zip:z}})}catch(e){r={error:1}}
+    if(my!==zipSeq)return;
+    if(r.problems){say(`<div class="small">${r.problems.map(esc).join('<br>')}</div>`);return}
+    if(r.error||!r.opts){say('<div class="small">Couldn’t get a price right now. You’ll still see it at checkout.</div>');return}
+    zipMemo[k]=r}
+  const r=zipMemo[k],lo=Math.min(...r.opts.map(o=>o.price));
+  say(`<div class="sum" style="margin:6px 0">${r.opts.map(o=>`<span>${esc(o.name)}</span><b>${o.price?money0(o.price):'Free'}</b>`).join('')}</div><div class="small muted">Final price shows at checkout with your full address.</div>`);
+  const c=$('#cShip');if(c)c.textContent=lo?(r.opts.length>1&&r.opts.some(o=>o.price!==lo)?'from ':'')+money0(lo):'Free';
+  logShip('cart',z,r)}
+// Remembers which shipping price was shown (ZIP and cart only, no name or address), so we can tell if shipping costs us orders.
+let lastShip='';
+function logShip(place,zip,r){try{if(localStorage.getItem('mhNoCount')||navigator.webdriver||/bot|crawl|spider/i.test(navigator.userAgent))return;
+  const v=localStorage.getItem('mhVisitor');zip=String(zip||'').slice(0,5);if(!v||!/^\d{5}$/.test(zip))return;
+  const key=place+zip+cartKey();if(key===lastShip)return;lastShip=key;
+  const P=priced(),pr=c=>{const o=r.opts.find(x=>x.code===c);return o?o.price:null};
+  fetch('https://ojcttimxwjngbcbvqbfb.supabase.co/rest/v1/shop_ship_quotes',{method:'POST',keepalive:true,headers:{'content-type':'application/json',apikey:'sb_publishable_T1_kT6jkC79dnRKnvKdzyg_GBHVvO-w',Prefer:'return=minimal'},body:JSON.stringify({visitor:v,place,zip,subtotal:P.sub,bags:S.cart.reduce((a,l)=>a+l.qty,0),items:S.cart.map(l=>l.qty+' '+l.pid+' '+l.item).sort().join(', ').slice(0,1500),usps:pr('usps_ground_advantage'),ups:pr('ups_ground'),free:!!r.free,device:/Mobi|Android|iPhone/i.test(navigator.userAgent)?'phone':'computer'})}).catch(()=>{})
+}catch(e){}}
 
 /* ---------- checkout ---------- */
 const F=(id,lbl,cls,val,extra='')=>`<label class="f ${cls}">${lbl}<input id="${id}" value="${esc(val||'')}" ${extra}></label>`;
@@ -438,7 +476,7 @@ function checkout(){const P=priced();if(!P.lines.length){setTimeout(()=>go('#/ca
   <div class="card mt"><h3>How do you want it?</h3><div class="two mt" style="gap:10px">
    <button class="opt${C.method==='ship'?' on':''}" onclick="S.ck.method='ship';ckKeep();route()"><span class="dot"></span><span><b>Ship it to me</b><br><span class="small muted">USPS or UPS Ground</span></span></button>
    ${S.menu.pickup?`<button class="opt${C.method==='pickup'?' on':''}" onclick="S.ck.method='pickup';ckKeep();route()"><span class="dot"></span><span><b>Local pickup — free</b><br><span class="small muted">${esc(S.menu.pickup)} · we’ll email when it’s ready</span></span></button>`:''}</div>
-   ${C.method==='ship'?`<div class="fg mt">${F('aName','Ship to: first and last name','c6',A.toName??'','autocomplete="shipping name" placeholder="Leave blank if it’s you. For a gift, the person getting it."')}${F('aStreet','Street address','c6',A.street1,'autocomplete="address-line1"')}${F('aStreet2','Apt, suite, etc. (optional)','c6',A.street2,'autocomplete="address-line2"')}${F('aCity','City','c3',A.city,'autocomplete="address-level2"')}${F('aState','State','c1" style="grid-column:span 1',A.state,'maxlength="2" autocomplete="address-level1" placeholder="SC"')}${F('aZip','ZIP','c2',A.zip,'inputmode="numeric" maxlength="10" autocomplete="postal-code"')}</div>
+   ${C.method==='ship'?`<div class="fg mt">${F('aName','Ship to: first and last name','c6',A.toName??'','autocomplete="shipping name" placeholder="Leave blank if it’s you. For a gift, the person getting it."')}${F('aStreet','Street address','c6',A.street1,'autocomplete="address-line1"')}${F('aStreet2','Apt, suite, etc. (optional)','c6',A.street2,'autocomplete="address-line2"')}${F('aCity','City','c3',A.city,'autocomplete="address-level2"')}${F('aState','State','c1" style="grid-column:span 1',A.state,'maxlength="2" autocomplete="address-level1" placeholder="SC"')}${F('aZip','ZIP','c2',A.zip||S.ck.zip,'inputmode="numeric" maxlength="10" autocomplete="postal-code"')}</div>
    <div id="rates" class="mt"></div>`:''}</div>
   <div class="card mt"><label class="f">Note for Mama Hen (optional)<textarea id="cNote" rows="2" maxlength="500">${esc(C.note||'')}</textarea></label></div>
   </div>
@@ -465,7 +503,7 @@ async function getRates(){const box=$('#rates');if(!box)return;ckKeep();
   if(my!==rateSeq)return;
   if(r.problems){box.innerHTML=`<div class="banner red">${r.problems.map(esc).join('<br>')}<br><a href="#/cart">Fix your cart</a></div>`;return}
   if(r.error){box.innerHTML=`<div class="banner red">${esc(r.error)}</div>`;S.ck.rates=null;drawTotals();return}
-  S.ck.rates=r;if(!r.opts.find(o=>o.code===S.ck.service))S.ck.service=r.opts[0].code;drawRates()}
+  S.ck.rates=r;if(!r.opts.find(o=>o.code===S.ck.service))S.ck.service=r.opts[0].code;drawRates();logShip('checkout',S.ck.addr.zip,r)}
 function drawRates(){const box=$('#rates'),r=S.ck.rates;if(!box||!r)return;
   box.innerHTML=`<div class="tiny muted" style="font-weight:700;margin-bottom:6px">SHIPPING${r.boxes>1?` · ${r.boxes} boxes`:''}</div><div style="display:grid;gap:8px">${r.opts.map(o=>`<button class="opt${o.code===S.ck.service?' on':''}" onclick="S.ck.service='${o.code}';drawRates()"><span class="dot"></span><span class="sp"><b>${esc(o.name)}</b>${o.days?`<br><span class="small muted">about ${o.days} business day${o.days>1?'s':''} in transit</span>`:''}</span><b>${o.price?money(o.price):'Free'}</b></button>`).join('')}</div>`;drawTotals()}
 function drawTotals(){const P=priced();let sh=null;if(S.ck.method==='pickup')sh=0;else if(S.ck.rates){const o=S.ck.rates.opts.find(x=>x.code===S.ck.service);sh=o?o.price:null}
@@ -516,7 +554,7 @@ function privacy(){return `<div class="card" style="max-width:800px;margin:0 aut
  <h3>How we use it</h3><p>To make, ship and email you about your order (receipt, “being made,” and shipping/tracking emails), and to answer your messages. We don’t sell or rent your information, and we don’t send marketing emails unless you ask us to.</p>
  <h3>Payments</h3><p>Card payments are handled by Stripe on their secure checkout page. Your card number never touches our website, and we never see or store it.</p>
  <h3>Who else sees it</h3><p>Only the services that help us run the shop: Stripe (payments), the shipping carrier and our label service (to ship your order), and our email service (to send order emails).</p>
- <h3>Cookies</h3><p>We don’t use advertising or tracking cookies. We keep a simple count of visits (which pages are viewed and on what kind of device) so we know how the shop is doing. It isn’t tied to your name and isn’t shared with anyone. Your cart is saved in your own browser so it’s still there when you come back.</p>
+ <h3>Cookies</h3><p>We don’t use advertising or tracking cookies. We keep a simple count of visits (which pages are viewed and on what kind of device) so we know how the shop is doing. When you look up a shipping price, we also keep the ZIP code, what was in the cart and the price shown. None of it is tied to your name or shared with anyone. Your cart is saved in your own browser so it’s still there when you come back.</p>
  <h3>Questions</h3><p>Call 864-901-3714 or <a href="#/contact">send us a message</a> and we’ll help — including removing your information.</p></div>`}
 function terms(){return `<div class="card" style="max-width:800px;margin:0 auto"><h1 class="mb">Terms &amp; Conditions</h1>
  <h3>Made to order</h3><p>Every order is seasoned and bagged by hand after you order. Please allow 3–5 days for us to make it before it ships or is ready for pickup.</p>
